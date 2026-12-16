@@ -93,6 +93,12 @@ node tools/reading.mjs add entry.json    # add one day's pick; refuses repeats a
 
 The research questions shown on the page are the `questions` list at the top of `data.json`. Edit them there.
 
+### How the ranking is shown
+
+The ranking is on the page, not hidden behind it. `data.json` holds a `rubric`: the criteria (each scored 0 to 5), their weights, and the rules applied around the scoring. Every shortlisted paper carries its `scores`. The day's pick also carries a one-sentence reason for each score (`score_notes`) and the `searches` that produced the shortlist, and each runner-up carries a sentence on why it ranked lower (`lower`). The page adds the weighted totals up itself and lists the shortlist in rank order.
+
+`tools/reading.mjs` refuses an entry whose scores are missing or out of range, whose runners-up are out of order, or whose pick is outscored by a runner-up without a `rank_note` explaining why it was still chosen. The scores are an AI model's judgments, usually from the abstract, and the page says that too.
+
 ---
 
 ## StatTeacher Toolkit

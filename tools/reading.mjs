@@ -29,8 +29,47 @@ const isDate = (v) => isText(v) && DATE.test(v) && !Number.isNaN(Date.parse(`${v
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const normUrl = (s) => s.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/v\d+$/, '').replace(/\/+$/, '');
 
-/** Problems with one pick, given the valid question ids. */
-function pickProblems(pick, ids, where) {
+/** Weighted total of a paper's scores under the rubric. */
+function total(scores, rubric) {
+  return rubric.criteria.reduce((sum, c) => sum + c.weight * (scores?.[c.id] ?? 0), 0);
+}
+
+/** Problems with one paper's scores: every criterion, whole numbers from 0 to the scale. */
+function scoreProblems(scores, rubric, where) {
+  if (scores === null || typeof scores !== 'object' || Array.isArray(scores)) return [`${where}: "scores" is missing`];
+  const out = [];
+  const known = new Set(rubric.criteria.map((c) => c.id));
+  for (const id of known) {
+    if (!Number.isInteger(scores[id]) || scores[id] < 0 || scores[id] > rubric.scale) {
+      out.push(`${where}: score "${id}" must be a whole number from 0 to ${rubric.scale}`);
+    }
+  }
+  for (const id of Object.keys(scores)) if (!known.has(id)) out.push(`${where}: "${id}" is not a rubric criterion`);
+  return out;
+}
+
+/** Problems with the rubric itself. */
+function rubricProblems(rubric) {
+  if (rubric === null || typeof rubric !== 'object') return ['"rubric" is missing'];
+  const out = [];
+  if (!Number.isInteger(rubric.scale) || rubric.scale < 1) out.push('rubric "scale" must be a positive whole number');
+  if (!Array.isArray(rubric.criteria) || rubric.criteria.length === 0) return [...out, 'rubric "criteria" must be a non-empty list'];
+  const seen = new Set();
+  for (const c of rubric.criteria) {
+    if (!c || !isText(c.id) || !isText(c.label) || !isText(c.description) || !Number.isInteger(c.weight) || c.weight < 1) {
+      out.push('every rubric criterion needs "id", "label", "description" and a whole-number "weight"');
+    } else if (seen.has(c.id)) {
+      out.push(`rubric criterion "${c.id}" is used twice`);
+    } else {
+      seen.add(c.id);
+    }
+  }
+  if (!Array.isArray(rubric.rules) || !rubric.rules.every(isText)) out.push('rubric "rules" must be a list of sentences');
+  return out;
+}
+
+/** Problems with one pick, given the valid question ids and the rubric. */
+function pickProblems(pick, ids, rubric, where) {
   const out = [];
   if (pick === null || typeof pick !== 'object' || Array.isArray(pick)) return [`${where}: not an object`];
 
@@ -46,6 +85,17 @@ function pickProblems(pick, ids, where) {
     out.push(`${where}: "why" must be 1 to ${MAX_WHY} non-empty paragraphs`);
   }
 
+  // How it was ranked: scores, a reason for each score, and the searches that were run.
+  out.push(...scoreProblems(pick.scores, rubric, where));
+  const notes = pick.score_notes;
+  if (notes === null || typeof notes !== 'object' || !rubric.criteria.every((c) => isText(notes[c.id]))) {
+    out.push(`${where}: "score_notes" needs one sentence for each of ${rubric.criteria.map((c) => c.id).join(', ')}`);
+  }
+  if (!Array.isArray(pick.searches) || pick.searches.length === 0 || !pick.searches.every(isText)) {
+    out.push(`${where}: "searches" must list the searches that were run`);
+  }
+  if (pick.rank_note !== undefined && !isText(pick.rank_note)) out.push(`${where}: "rank_note" must be a sentence if present`);
+
   const also = pick.also ?? [];
   if (!Array.isArray(also) || also.length > MAX_ALSO) {
     out.push(`${where}: "also" must be a list of at most ${MAX_ALSO} papers`);
@@ -53,12 +103,21 @@ function pickProblems(pick, ids, where) {
     also.forEach((a, i) => {
       const at = `${where} also[${i}]`;
       if (a === null || typeof a !== 'object') { out.push(`${at}: not an object`); return; }
-      for (const key of ['title', 'authors', 'venue', 'note']) {
+      for (const key of ['title', 'authors', 'venue', 'note', 'lower']) {
         if (!isText(a[key])) out.push(`${at}: "${key}" is missing or empty`);
+      }
+      out.push(...scoreProblems(a.scores, rubric, at));
+      if (i > 0 && total(also[i - 1]?.scores, rubric) < total(a.scores, rubric)) {
+        out.push(`${at}: runners-up must be in order, highest total score first`);
       }
       if (!isUrl(a.url)) out.push(`${at}: "url" must start with http:// or https://`);
       if (!ids.has(a.question)) out.push(`${at}: "question" must be one of ${[...ids].join(', ')}`);
     });
+    // The pick must have the top score, unless the page explains why it does not.
+    const best = Math.max(0, ...also.map((a) => total(a?.scores, rubric)));
+    if (best > total(pick.scores, rubric) && !isText(pick.rank_note)) {
+      out.push(`${where}: a runner-up outscores the pick, so "rank_note" must explain why the pick was still chosen`);
+    }
   }
   return out;
 }
@@ -85,15 +144,19 @@ function dataProblems(data) {
     }
   }
 
+  const rubricIssues = rubricProblems(data.rubric);
+  out.push(...rubricIssues);
+
   if (!Array.isArray(data.picks) || data.picks.length === 0) {
     out.push('"picks" must be a non-empty list');
     return out;
   }
+  if (rubricIssues.length) return out;   // picks cannot be scored against a broken rubric
 
   const dates = new Set(), titles = new Set(), urls = new Set();
   data.picks.forEach((pick, i) => {
     const where = `picks[${i}]${pick && isText(pick.date) ? ` (${pick.date})` : ''}`;
-    out.push(...pickProblems(pick, ids, where));
+    out.push(...pickProblems(pick, ids, data.rubric, where));
     if (!pick || typeof pick !== 'object') return;
     if (isText(pick.date)) {
       if (dates.has(pick.date)) out.push(`${where}: there is already a pick for this date`);

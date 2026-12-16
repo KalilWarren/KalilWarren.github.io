@@ -1563,3 +1563,135 @@ footer a {
     padding-left: 0;
   }
 }
+
+/* Paper of the day: how the ranking was done */
+.reading-rank {
+  margin-top: 1.6rem;
+  padding: 1.25rem 1.4rem 1.3rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.reading-rank-total {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 1.1rem;
+}
+.reading-rank-total strong {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+  margin-right: 0.15rem;
+}
+.reading-scores dt {
+  display: grid;
+  grid-template-columns: 8.5rem auto 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+.reading-score-label {
+  font-weight: 600;
+}
+.reading-weight {
+  font-weight: 500;
+  color: var(--text-light);
+}
+.reading-score-value {
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+.reading-scores dd {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  margin: 0.25rem 0 0.95rem;
+}
+.reading-scores dd:last-child {
+  margin-bottom: 0;
+}
+.reading-pips {
+  display: inline-flex;
+  gap: 4px;
+}
+.reading-pips span {
+  width: 14px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--border);
+}
+.reading-pips span.on {
+  background: var(--navy);
+}
+.reading-rank-note {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Shortlist rows */
+.reading-list .reading-list-rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+.reading-place {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.reading-list .reading-lower {
+  margin-top: 0.5rem;
+}
+.reading-list .reading-score-line {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  color: var(--text-light);
+  margin-top: 0.45rem;
+}
+
+/* Method section */
+.reading-method > p {
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.reading-method > p.reading-note {
+  font-size: 0.8rem;
+}
+.reading-method .reading-questions {
+  margin-bottom: 1.4rem;
+}
+.reading-plain-list {
+  margin: 0 0 1.2rem 1.1rem;
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.reading-plain-list li {
+  margin-bottom: 0.35rem;
+}
+.reading-searches {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 720px) {
+  .reading-rank {
+    padding: 1rem 1rem 1.1rem;
+  }
+  .reading-scores dt {
+    grid-template-columns: 1fr auto auto;
+  }
+}

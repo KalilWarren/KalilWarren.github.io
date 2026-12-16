@@ -23,6 +23,39 @@
       "question": "When a number is taken from a language model, such as surprisal or an error profile, does it hold up across models, analysis choices and replication?"
     }
   ],
+  "rubric": {
+    "scale": 5,
+    "criteria": [
+      {
+        "id": "relevance",
+        "label": "Relevance",
+        "weight": 2,
+        "description": "How directly the paper bears on one of the research questions listed on this page."
+      },
+      {
+        "id": "rigor",
+        "label": "Rigor",
+        "weight": 1,
+        "description": "How sound the method looks from what was read: how much was tested, what it was compared against, and whether the conclusions follow."
+      },
+      {
+        "id": "novelty",
+        "label": "Novelty",
+        "weight": 1,
+        "description": "How new the result or the approach is compared with what was already known."
+      },
+      {
+        "id": "usefulness",
+        "label": "Usefulness",
+        "weight": 1,
+        "description": "How much there is to reuse: a method, a set of materials, a dataset, or an argument that has to be answered."
+      }
+    ],
+    "rules": [
+      "Papers that have already been the paper of the day are left out.",
+      "No research question gets the top spot more than about three days in a row. When that rule, or anything else, puts a lower-scoring paper on top, the page says so."
+    ]
+  },
   "picks": [
     {
       "date": "2026-12-16",
@@ -39,6 +72,24 @@
       ],
       "check": "How each symptom is defined for text-only output, and how closely the human comparison data match the task the models were given.",
       "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It asks the breakdown question directly: do damaged models show the symptom patterns that patients show?",
+        "rigor": "Five models and more than 112,000 scored outputs, with human patient data as the comparison. Scored from the abstract, so the details of the scoring are unchecked.",
+        "novelty": "A clinically grounded text battery applied across model components and layers, with a conclusion that cuts against the more optimistic lesioning papers.",
+        "usefulness": "The component and layer patterns can be compared against other lesioning methods, and the central argument has to be answered."
+      },
+      "searches": [
+        "lesioning large language models aphasia simulation 2026",
+        "situation models large language models discourse comprehension 2026",
+        "auditory spatial cues reference resolution discourse spoken language",
+        "LLM surprisal aphasia discourse clinical language 2026"
+      ],
       "also": [
         {
           "title": "Component-Level Lesioning of Language Models Reveals Clinically Aligned Aphasia Phenotypes",
@@ -46,7 +97,14 @@
           "venue": "arXiv preprint, January 2026",
           "url": "https://arxiv.org/abs/2601.19723",
           "question": "breakdown",
-          "note": "Reaches a more optimistic conclusion than today's pick. Disrupting the components most linked to Broca's-type and Wernicke's-type profiles produced more systematic, aphasia-like decline on Western Aphasia Battery subtests than random disruption of the same size. Worth reading against today's paper."
+          "note": "Reaches a more optimistic conclusion than today's pick. Disrupting the components most linked to Broca's-type and Wernicke's-type profiles produced more systematic, aphasia-like decline on Western Aphasia Battery subtests than random disruption of the same size. Worth reading against today's paper.",
+          "scores": {
+            "relevance": 5,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "Just as relevant, but it scores lower on rigor and novelty. The components that were damaged were picked because they were already linked to an aphasia type, which may build in some of the resemblance, and the abstract reports battery scores against random damage, not a comparison with patients' symptom profiles."
         },
         {
           "title": "Developmental Trajectories of Situation Modeling and Mentalizing in Transformer Language Models",
@@ -54,15 +112,14 @@
           "venue": "arXiv preprint, June 2026",
           "url": "https://arxiv.org/abs/2606.28524",
           "question": "situation-models",
-          "note": "Follows false-belief performance and basic situation modeling across training in two model families. Situation modeling emerged earlier and more reliably than false-belief accuracy, but the models' situation models were only partly coherent."
-        },
-        {
-          "title": "Human-Like Anaphor Resolution in Large Language Models",
-          "authors": "Keane Zhang, Varshini Chinta, Raj Sanjay Shah and Sashank Varma",
-          "venue": "Proceedings of the Cognitive Science Society, 2026",
-          "url": "https://escholarship.org/uc/item/6jj2p8fs",
-          "question": "reference",
-          "note": "Tests five open-weight models for the factors that shape human anaphor resolution. The models were sensitive to discourse prominence and distance, as people are, but showed little or no sensitivity to semantic interference."
+          "note": "Follows false-belief performance and basic situation modeling across training in two model families. Situation modeling emerged earlier and more reliably than false-belief accuracy, but the models' situation models were only partly coherent.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "Careful and new, but its main subject is false-belief reasoning. Situation modeling is the secondary measure, so it bears on the question less directly."
         },
         {
           "title": "Mary, the Cheeseburger-Eating Vegetarian: Do LLMs Recognize Incoherence in Narratives?",
@@ -70,7 +127,29 @@
           "venue": "EACL 2026",
           "url": "https://arxiv.org/abs/2512.07777",
           "question": "situation-models",
-          "note": "Models' internal representations flag incoherent stories, yet their ratings do not separate coherent from incoherent ones well. They react more to violations of a story's setting than to a character breaking an established trait."
+          "note": "Models' internal representations flag incoherent stories, yet their ratings do not separate coherent from incoherent ones well. They react more to violations of a story's setting than to a character breaking an established trait.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "Relevant to situation models, but narrower: it covers one kind of failure, noticing incoherence, and it is about a year old."
+        },
+        {
+          "title": "Human-Like Anaphor Resolution in Large Language Models",
+          "authors": "Keane Zhang, Varshini Chinta, Raj Sanjay Shah and Sashank Varma",
+          "venue": "Proceedings of the Cognitive Science Society, 2026",
+          "url": "https://escholarship.org/uc/item/6jj2p8fs",
+          "question": "reference",
+          "note": "Tests five open-weight models for the factors that shape human anaphor resolution. The models were sensitive to discourse prominence and distance, as people are, but showed little or no sensitivity to semantic interference.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "The authors themselves list a small number of test texts, a language model used as the grader, and low accuracy for some models, so rigor is scored low."
         },
         {
           "title": "Evaluating the utility of large language models for detecting and simulating language dysfunction",
@@ -78,7 +157,14 @@
           "venue": "Frontiers in Artificial Intelligence, June 2026",
           "url": "https://doi.org/10.3389/frai.2026.1857106",
           "question": "measures",
-          "note": "Three studies on simulating and detecting agrammatic speech. A plain logistic regression beat fine-tuned language models at detecting agrammatism, and a small model's severity ratings were near chance."
+          "note": "Three studies on simulating and detecting agrammatic speech. A plain logistic regression beat fine-tuned language models at detecting agrammatism, and a small model's severity ratings were near chance.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 2,
+            "usefulness": 2
+          },
+          "lower": "Mostly about clinical classification. It touches the question of whether model-derived measures hold up, but only as one of three small studies, and the authors call it a proof of concept."
         }
       ]
     }

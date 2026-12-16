@@ -13,16 +13,33 @@ interface Question {
   question: string;
 }
 
+interface Criterion {
+  id: string;
+  label: string;
+  weight: number;          // relevance counts double, and so on
+  description: string;
+}
+
+interface Rubric {
+  scale: number;           // each criterion is scored 0..scale
+  criteria: Criterion[];
+  rules: string[];
+}
+
+type Scores = Record<string, number>;
+
 interface Paper {
   title: string;
   authors: string;
   venue: string;
   url: string;
   question: string;
+  scores: Scores;
 }
 
 interface AlsoPaper extends Paper {
   note: string;
+  lower: string;           // why it ranked below the pick
 }
 
 interface Pick extends Paper {
@@ -31,13 +48,17 @@ interface Pick extends Paper {
   why: string[];
   check: string;
   basis: 'abstract' | 'full text';
-  also?: AlsoPaper[];
+  score_notes: Record<string, string>;   // one sentence per criterion
+  searches: string[];      // the searches run that morning
+  rank_note?: string;      // set when the pick is not the top scorer
+  also?: AlsoPaper[];      // highest score first
 }
 
 interface ReadingData {
   updated: string;
   umbrella: string;
   questions: Question[];
+  rubric: Rubric;
   picks: Pick[];           // newest first
 }
 
@@ -107,7 +128,62 @@ function reasons(pick: Pick): HTMLElement {
   return box;
 }
 
-function renderToday(pick: Pick, labels: Map<string, string>): void {
+function total(scores: Scores, rubric: Rubric): number {
+  return rubric.criteria.reduce((sum, c) => sum + c.weight * (scores[c.id] ?? 0), 0);
+}
+
+function maxTotal(rubric: Rubric): number {
+  return rubric.criteria.reduce((sum, c) => sum + c.weight * rubric.scale, 0);
+}
+
+/** A row of filled and empty pips, e.g. four of five. */
+function pips(value: number, scale: number): HTMLElement {
+  const row = el('span', 'reading-pips');
+  row.setAttribute('role', 'img');
+  row.setAttribute('aria-label', `${value} out of ${scale}`);
+  for (let i = 1; i <= scale; i++) row.append(el('span', i <= value ? 'on' : null));
+  return row;
+}
+
+/** Where the pick placed among the shortlisted papers (1 = top score). */
+function placeOf(pick: Pick, rubric: Rubric): number {
+  const mine = total(pick.scores, rubric);
+  return 1 + (pick.also ?? []).filter((a) => total(a.scores, rubric) > mine).length;
+}
+
+/** The score card for a pick: the total, each criterion with its reason, and any override. */
+function ranking(pick: Pick, rubric: Rubric): HTMLElement {
+  const shortlisted = 1 + (pick.also ?? []).length;
+  const box = el('div', 'reading-rank',
+    el('h3', 'reading-sub', 'How it ranked'),
+    el('p', 'reading-rank-total',
+      el('strong', null, `${total(pick.scores, rubric)}`),
+      ` out of ${maxTotal(rubric)} · ranked ${placeOf(pick, rubric)} of ${shortlisted} shortlisted papers`),
+  );
+
+  const table = el('dl', 'reading-scores');
+  for (const c of rubric.criteria) {
+    const value = pick.scores[c.id] ?? 0;
+    table.append(
+      el('dt', null,
+        el('span', 'reading-score-label', c.label, c.weight > 1 ? el('span', 'reading-weight', ` ×${c.weight}`) : null),
+        pips(value, rubric.scale),
+        el('span', 'reading-score-value', `${value} / ${rubric.scale}`)),
+      el('dd', null, pick.score_notes?.[c.id] ?? ''),
+    );
+  }
+  box.append(table);
+
+  if (pick.rank_note) box.append(el('p', 'reading-rank-note', pick.rank_note));
+  return box;
+}
+
+/** One line of scores for a runner-up: "Relevance 5 · Rigor 3 · ...". */
+function scoreLine(scores: Scores, rubric: Rubric): string {
+  return rubric.criteria.map((c) => `${c.label} ${scores[c.id] ?? 0}`).join(' · ');
+}
+
+function renderToday(pick: Pick, labels: Map<string, string>, rubric: Rubric): void {
   const section = document.getElementById('reading-today');
   if (!section) return;
 
@@ -123,6 +199,7 @@ function renderToday(pick: Pick, labels: Map<string, string>): void {
     el('p', 'reading-byline', `${pick.authors}. ${pick.venue}.`),
     el('p', 'reading-summary', pick.summary),
     reasons(pick),
+    ranking(pick, rubric),
     el('p', 'reading-actions', link(pick.url, 'btn btn-solid', 'Read the paper →')),
     el('p', 'reading-note', basisNote(pick)),
   );
@@ -137,18 +214,54 @@ function renderToday(pick: Pick, labels: Map<string, string>): void {
   section.replaceChildren(article);
 }
 
-function renderAlso(pick: Pick, labels: Map<string, string>): void {
+function renderAlso(pick: Pick, labels: Map<string, string>, rubric: Rubric): void {
   const also = pick.also ?? [];
   if (also.length === 0) return;
   const list = document.getElementById('reading-also-list');
   if (!list || !show('reading-also')) return;
 
-  list.replaceChildren(...also.map((paper) => el('li', null,
-    el('span', 'tag', labels.get(paper.question) ?? paper.question),
-    el('p', 'reading-list-title', link(paper.url, null, paper.title)),
-    el('p', 'reading-byline', `${paper.authors}. ${paper.venue}.`),
-    el('p', null, paper.note),
-  )));
+  // Place every shortlisted paper by total score, the pick included.
+  const totals = [pick, ...also].map((p) => total(p.scores, rubric));
+  const place = (score: number): number => 1 + totals.filter((t) => t > score).length;
+
+  list.replaceChildren(...also.map((paper) => {
+    const score = total(paper.scores, rubric);
+    return el('li', null,
+      el('p', 'reading-list-rank',
+        el('span', 'reading-place', `No. ${place(score)}`),
+        el('span', null, `${score} out of ${maxTotal(rubric)}`),
+        el('span', 'tag', labels.get(paper.question) ?? paper.question)),
+      el('p', 'reading-list-title', link(paper.url, null, paper.title)),
+      el('p', 'reading-byline', `${paper.authors}. ${paper.venue}.`),
+      el('p', null, paper.note),
+      el('p', 'reading-lower', el('strong', null, 'Why it ranked lower. '), paper.lower),
+      el('p', 'reading-score-line', scoreLine(paper.scores, rubric)),
+    );
+  }));
+}
+
+/** The method section: the rubric, the rules, and the searches behind the latest pick. */
+function renderMethod(pick: Pick, rubric: Rubric): void {
+  const box = document.getElementById('reading-method-body');
+  if (!box || !show('reading-method')) return;
+
+  const criteria = el('dl', 'reading-questions');
+  for (const c of rubric.criteria) {
+    const weight = c.weight > 1 ? ` · counts ${c.weight} times` : '';
+    criteria.append(el('dt', null, `${c.label} · 0 to ${rubric.scale}${weight}`), el('dd', null, c.description));
+  }
+
+  box.replaceChildren(
+    el('p', null, `Every shortlisted paper gets a score on each of the criteria below. The scores are added up, `
+      + `with the weights shown, to a total out of ${maxTotal(rubric)}, and the paper with the highest total becomes the paper of the day.`),
+    criteria,
+    el('h3', 'reading-sub', 'Rules applied before and after scoring'),
+    el('ul', 'reading-plain-list', ...rubric.rules.map((rule) => el('li', null, rule))),
+    el('h3', 'reading-sub', `Searches behind the ${shortDate(pick.date)} shortlist`),
+    el('ul', 'reading-plain-list reading-searches', ...pick.searches.map((q) => el('li', null, q))),
+    el('p', 'reading-note', `The ${1 + (pick.also ?? []).length} papers shown on this page are the shortlist from those searches. `
+      + 'Papers the searches did not surface were never scored, so a missing paper was not necessarily judged and rejected.'),
+  );
 }
 
 function renderQuestions(data: ReadingData): void {
@@ -163,7 +276,7 @@ function renderQuestions(data: ReadingData): void {
   ]));
 }
 
-function renderArchive(picks: Pick[], labels: Map<string, string>): void {
+function renderArchive(picks: Pick[], labels: Map<string, string>, rubric: Rubric): void {
   if (picks.length === 0) return;
   const list = document.getElementById('reading-archive-list');
   if (!list || !show('reading-archive')) return;
@@ -178,6 +291,7 @@ function renderArchive(picks: Pick[], labels: Map<string, string>): void {
       el('p', 'reading-byline', `${pick.authors}. ${pick.venue}.`),
       el('p', null, pick.summary),
       reasons(pick),
+      ranking(pick, rubric),
       el('p', 'more-link', link(pick.url, null, 'Read the paper →')),
     ),
   )));
@@ -195,10 +309,11 @@ async function main(): Promise<void> {
     const labels = new Map(data.questions.map((q) => [q.id, q.label]));
     const [latest, ...earlier] = data.picks;
 
-    renderToday(latest, labels);
-    renderAlso(latest, labels);
+    renderToday(latest, labels, data.rubric);
+    renderAlso(latest, labels, data.rubric);
     renderQuestions(data);
-    renderArchive(earlier, labels);
+    renderMethod(latest, data.rubric);
+    renderArchive(earlier, labels, data.rubric);
   } catch (err) {
     console.error('Could not load the reading data:', err);
     if (status) status.textContent = 'The paper could not be loaded. Try reloading the page.';
