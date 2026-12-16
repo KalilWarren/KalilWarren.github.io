@@ -1,0 +1,86 @@
+{
+  "updated": "2026-12-16",
+  "umbrella": "How far can a large language model stand in for human cognition?",
+  "questions": [
+    {
+      "id": "breakdown",
+      "label": "Breakdown",
+      "question": "Does a damaged language model break the way a damaged brain does, and is the resemblance valid or only on the surface?"
+    },
+    {
+      "id": "situation-models",
+      "label": "Situation models",
+      "question": "Do language models build something like a situation model when they process a discourse?"
+    },
+    {
+      "id": "reference",
+      "label": "Tracking referents",
+      "question": "How do comprehenders keep track of who and what a discourse is about, and does spatial location help when the input is only sound?"
+    },
+    {
+      "id": "measures",
+      "label": "Trustworthy measures",
+      "question": "When a number is taken from a language model, such as surprisal or an error profile, does it hold up across models, analysis choices and replication?"
+    }
+  ],
+  "picks": [
+    {
+      "date": "2026-12-16",
+      "title": "Artificial Aphasias in Lesioned Language Models",
+      "authors": "Nathan Roll, Jill Kries, Laura Gwilliams and Cory Shain",
+      "venue": "arXiv preprint, May 2026; listed as a NeurIPS 2026 poster",
+      "url": "https://arxiv.org/abs/2605.16222",
+      "question": "breakdown",
+      "summary": "The authors zero out parameters in five language models of roughly one billion parameters each, then score 112,426 of the damaged models' outputs for clinical aphasia symptoms using a Text Aphasia Battery, and compare the resulting symptom profiles with data from human patients.",
+      "why": [
+        "It runs the breakdown test at scale. If a language model is going to stand in for human cognition, one of the hardest tests is whether it falls apart the way people do after brain damage. This paper applies that test to five models with a clinically grounded battery, which makes it one of the most direct attempts at the question so far.",
+        "Its answer is a caution. Every symptom category in the battery showed up, but the spread of symptoms differed substantially from what patients show. The authors conclude that aphasia-like patterns depend heavily on how a system learned and processes language, and are not a general consequence of disrupting language processing. Any study that treats a lesioned model as a model of aphasia has to either answer that argument or build on it.",
+        "The detail is usable. Damage to attention components and damage to feed-forward components produced different symptom profiles. Lesions in early layers mostly produced syntactic and semantic symptoms, and lesions in late-middle layers more often produced phonological and fluency problems. Those are concrete patterns to compare against other lesioning methods."
+      ],
+      "check": "How each symptom is defined for text-only output, and how closely the human comparison data match the task the models were given.",
+      "basis": "abstract",
+      "also": [
+        {
+          "title": "Component-Level Lesioning of Language Models Reveals Clinically Aligned Aphasia Phenotypes",
+          "authors": "Yifan Wang and colleagues",
+          "venue": "arXiv preprint, January 2026",
+          "url": "https://arxiv.org/abs/2601.19723",
+          "question": "breakdown",
+          "note": "Reaches a more optimistic conclusion than today's pick. Disrupting the components most linked to Broca's-type and Wernicke's-type profiles produced more systematic, aphasia-like decline on Western Aphasia Battery subtests than random disruption of the same size. Worth reading against today's paper."
+        },
+        {
+          "title": "Developmental Trajectories of Situation Modeling and Mentalizing in Transformer Language Models",
+          "authors": "Pamela D. Rivière, Cameron Jones and Sean Trott",
+          "venue": "arXiv preprint, June 2026",
+          "url": "https://arxiv.org/abs/2606.28524",
+          "question": "situation-models",
+          "note": "Follows false-belief performance and basic situation modeling across training in two model families. Situation modeling emerged earlier and more reliably than false-belief accuracy, but the models' situation models were only partly coherent."
+        },
+        {
+          "title": "Human-Like Anaphor Resolution in Large Language Models",
+          "authors": "Keane Zhang, Varshini Chinta, Raj Sanjay Shah and Sashank Varma",
+          "venue": "Proceedings of the Cognitive Science Society, 2026",
+          "url": "https://escholarship.org/uc/item/6jj2p8fs",
+          "question": "reference",
+          "note": "Tests five open-weight models for the factors that shape human anaphor resolution. The models were sensitive to discourse prominence and distance, as people are, but showed little or no sensitivity to semantic interference."
+        },
+        {
+          "title": "Mary, the Cheeseburger-Eating Vegetarian: Do LLMs Recognize Incoherence in Narratives?",
+          "authors": "Karin de Langis and colleagues",
+          "venue": "EACL 2026",
+          "url": "https://arxiv.org/abs/2512.07777",
+          "question": "situation-models",
+          "note": "Models' internal representations flag incoherent stories, yet their ratings do not separate coherent from incoherent ones well. They react more to violations of a story's setting than to a character breaking an established trait."
+        },
+        {
+          "title": "Evaluating the utility of large language models for detecting and simulating language dysfunction",
+          "authors": "Yan Cong and colleagues",
+          "venue": "Frontiers in Artificial Intelligence, June 2026",
+          "url": "https://doi.org/10.3389/frai.2026.1857106",
+          "question": "measures",
+          "note": "Three studies on simulating and detecting agrammatic speech. A plain logistic regression beat fine-tuned language models at detecting agrammatism, and a small model's severity ratings were near chance."
+        }
+      ]
+    }
+  ]
+}

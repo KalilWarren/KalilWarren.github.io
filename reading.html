@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper of the Day | Kalil Warren</title>
+  <meta name="description" content="One research paper a day, chosen for Kalil Warren's research questions, with the reasons it was chosen." />
+  <meta name="author" content="Kalil Warren" />
+  <!-- A personal reading page: not in the site menu or the sitemap, and not for search engines. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <span class="site-name">Kalil Warren</span>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html">Teaching</a></li>
+          <li><a href="cv.html">CV</a></li>
+          <li><a href="toolkit.html">StatTeacher Toolkit</a></li>
+          <li><a href="student.html">Student Practice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="page-container editorial">
+
+    <header class="page-head">
+      <div>
+        <p class="kicker">Reading &middot; One paper a day</p>
+        <h1>Paper of the Day</h1>
+        <p class="dek">One paper each morning, chosen for the questions that drive my research, with the reasons it was chosen.</p>
+      </div>
+    </header>
+
+    <div class="reading">
+
+      <!-- Filled in by src/reading.ts from /reading/data.json. A scheduled task adds one pick each morning. -->
+      <section class="section" id="reading-today" aria-live="polite">
+        <p class="reading-status" id="reading-status">Loading today&rsquo;s paper&hellip;</p>
+      </section>
+
+      <section class="section" id="reading-also" hidden>
+        <h2 class="label">Also on the radar</h2>
+        <ul class="reading-list" id="reading-also-list"></ul>
+      </section>
+
+      <section class="section" id="reading-questions" hidden>
+        <h2 class="label">The questions behind the picks</h2>
+        <p class="reading-umbrella" id="reading-umbrella"></p>
+        <dl class="reading-questions" id="reading-question-list"></dl>
+      </section>
+
+      <section class="section" id="reading-archive" hidden>
+        <h2 class="label">Earlier picks</h2>
+        <div id="reading-archive-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="label">How this page works</h2>
+        <p class="reading-note">Each morning an AI model (Claude) searches for recent papers, ranks them against the
+        questions above, picks one, and writes the reasons. It can get details wrong, and it usually works from the
+        abstract, so treat the reasons as a pointer to the paper and not as a substitute for reading it.</p>
+      </section>
+
+      <noscript><p class="reading-note">This page needs JavaScript to show the paper.</p></noscript>
+
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>
+      &copy; <span id="year"></span> Kalil Warren &mdash;
+      PhD Candidate, Psychology (Cognitive &amp; Neural Sciences), University of South Carolina
+    </p>
+    <p style="margin-top: 0.4rem;">
+      <a href="mailto:knwarren@email.sc.edu">knwarren@email.sc.edu</a>
+    </p>
+  </footer>
+
+  <script type="module" src="/src/year.ts"></script>
+  <script type="module" src="/src/reading.ts"></script>
+</body>
+</html>

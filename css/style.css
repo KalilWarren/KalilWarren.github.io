@@ -1365,3 +1365,201 @@ footer a {
     text-align: left;
   }
 }
+
+/* --- Paper of the day (reading.html) --- */
+.reading {
+  max-width: 44rem;
+}
+
+.reading-status {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.9rem;
+}
+
+.reading-pick .tags {
+  margin: 0 0 0.7rem;
+}
+
+.reading-title {
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+  text-wrap: balance;
+}
+.reading-title a {
+  color: var(--text);
+  text-decoration-color: var(--border);
+}
+.reading-title a:hover {
+  color: var(--navy);
+  text-decoration-color: currentColor;
+}
+
+.reading-byline {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-light);
+  margin-bottom: 1.1rem;
+}
+
+.reading-summary {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.reading-reasons {
+  margin-top: 1.6rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--navy);
+}
+.reading-reasons p:last-child {
+  margin-bottom: 0;
+}
+
+.reading-sub {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 1.4rem 0 0.5rem;
+}
+.reading-sub:first-child {
+  margin-top: 0;
+}
+
+.reading-actions {
+  margin: 1.75rem 0 1rem;
+}
+
+.reading-note {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+.reading-pick > .reading-note:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+/* Runners-up */
+.reading-list {
+  list-style: none;
+}
+.reading-list li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.reading-list li:first-child {
+  padding-top: 0;
+}
+.reading-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.reading-list p {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+.reading-list .reading-list-title {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  font-weight: 500;
+  margin: 0.5rem 0 0.25rem;
+}
+.reading-list .reading-byline {
+  font-size: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+/* Research questions */
+.reading-umbrella {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 1.4rem;
+  text-wrap: balance;
+}
+.reading-questions dt {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+}
+.reading-questions dd {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  margin: 0.2rem 0 1.1rem;
+}
+.reading-questions dd:last-child {
+  margin-bottom: 0;
+}
+
+/* Earlier picks */
+.reading-earlier {
+  border-bottom: 1px solid var(--border);
+}
+.reading-earlier:first-child {
+  border-top: 1px solid var(--border);
+}
+.reading-earlier summary {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.reading-earlier summary::-webkit-details-marker {
+  display: none;
+}
+.reading-earlier summary:hover .reading-earlier-title {
+  color: var(--navy);
+}
+.reading-earlier time {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.reading-earlier-title {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.reading-earlier-body {
+  padding: 0.25rem 0 1.4rem 7.5rem;
+}
+.reading-earlier-body .reading-reasons {
+  margin-top: 1.2rem;
+}
+
+@media (max-width: 720px) {
+  .reading-title {
+    font-size: 1.6rem;
+  }
+  .reading-earlier summary {
+    grid-template-columns: 1fr;
+  }
+  .reading-earlier summary .tag {
+    justify-self: start;
+  }
+  .reading-earlier-body {
+    padding-left: 0;
+  }
+}

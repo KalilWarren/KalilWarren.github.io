@@ -15,6 +15,7 @@ Academic research profile for **Kalil Warren**, PhD Candidate in Psychology (Cog
 ├── teaching.html           — Teaching approach, courses, StatTeacher Toolkit, service
 ├── cv.html                 — Full curriculum vitae
 ├── news.html               — Complete news list (the homepage shows the five newest)
+├── reading.html            — Paper of the Day (personal reading page; not in the menu or sitemap)
 ├── toolkit.html            — StatTeacher Toolkit (instructor view)
 ├── student.html            — Student Practice page
 ├── 404.html                — Not-found page
@@ -25,10 +26,13 @@ Academic research profile for **Kalil Warren**, PhD Candidate in Psychology (Cog
 │   ├── toolkit/
 │   │   ├── Engine_v1.1.0.py — StatTeacher statistical engine (served as-is; the one the toolkit loads)
 │   │   └── Engine_v1.0.0.py — Engine as originally submitted, kept unchanged for reference
+│   ├── reading/
+│   │   └── data.json       — The daily picks shown on reading.html (written by tools/reading.mjs)
 │   ├── favicon.svg, favicon.ico, apple-touch-icon.png
 │   └── sitemap.xml, robots.txt
 ├── src/
 │   ├── year.ts             — Current-year display (used by the content pages)
+│   ├── reading.ts          — Renders reading.html from reading/data.json
 │   ├── toolkit/
 │   │   ├── index.ts        — Entry point; registers all event listeners
 │   │   ├── init.ts         — Pyodide initialization and py() helper
@@ -61,6 +65,8 @@ Academic research profile for **Kalil Warren**, PhD Candidate in Psychology (Cog
 │   ├── check_student.py    — Recomputes every student answer key with SciPy
 │   ├── check_engine.py     — Recomputes the engine's output with SciPy
 │   └── requirements.txt    — Python packages the tests need
+├── tools/
+│   └── reading.mjs         — Validates reading/data.json and adds a day's pick
 ├── package.json            — npm scripts and dev dependencies
 ├── tsconfig.json           — TypeScript compiler configuration
 ├── vite.config.ts          — Vite multi-page build configuration
@@ -68,6 +74,24 @@ Academic research profile for **Kalil Warren**, PhD Candidate in Psychology (Cog
     └── workflows/
         └── deploy.yml      — GitHub Actions: test, build and deploy
 ```
+
+---
+
+## Paper of the Day
+
+**Live:** [https://kalilwarren.github.io/reading.html](https://kalilwarren.github.io/reading.html)
+
+A personal reading page: one paper a day, chosen against a short list of research questions, with the reasons it was chosen, a few runners-up, and an archive of earlier picks. It is not linked from the menu, is left out of the sitemap, and asks search engines not to index it.
+
+The page is static. `src/reading.ts` reads `public/reading/data.json` in the browser and renders it, so adding a paper never needs a code change. A scheduled Claude task adds one pick each morning (Eastern time) and pushes it; the push triggers the normal deploy. The picks and the reasons are written by an AI model, usually from the abstract, and the page says so.
+
+```
+node tools/reading.mjs check             # validate the data file (also run by npm test)
+node tools/reading.mjs list              # every paper already picked
+node tools/reading.mjs add entry.json    # add one day's pick; refuses repeats and malformed entries
+```
+
+The research questions shown on the page are the `questions` list at the top of `data.json`. Edit them there.
 
 ---
 
