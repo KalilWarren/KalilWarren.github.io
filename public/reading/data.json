@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,120 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-17",
+      "title": "On the Effect of Hyperparameters in Language Modeling for Computational Linguistics",
+      "authors": "Ruoxi Ning and colleagues",
+      "venue": "ACL 2026 (Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics, Long Papers)",
+      "url": "https://aclanthology.org/2026.acl-long.1939.pdf",
+      "question": "measures",
+      "summary": "The authors rerun three earlier studies that used language models to study linguistic phenomena (Chang and Bergen 2022, Hu and colleagues 2020, and Kuribayashi and colleagues 2024), this time varying the training hyperparameters across a practical range, and they check whether the original conclusions survive.",
+      "why": [
+        "It tests a choice that most studies never report as a choice. When a language model is trained to serve as a stand-in for a human comprehender, settings such as the hyperparameters are usually picked once and left alone. This paper treats them as an analysis decision and asks what happens to the result when they move, which is the trustworthy-measures question applied to the model itself.",
+        "The answer is that some conclusions do not hold. According to the abstract, modest changes in hyperparameters altered some of the qualitative conclusions of the earlier studies and in some cases reversed the ranking of the models. That means a finding of the form 'model A is more human-like than model B' may partly reflect a setting nobody examined.",
+        "It comes with a practice to adopt and code to reuse. The authors ask researchers to report how a result varies across the range of configurations, not only for one configuration, and they link their code. That is close in spirit to a multiverse analysis, and it can be borrowed for other measures taken from language models."
+      ],
+      "check": "Which of the three replicated conclusions changed and which held, and whether the hyperparameter ranges are ones a careful researcher would plausibly have chosen or include settings that nobody would use.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 4,
+        "novelty": 3,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It asks directly whether conclusions drawn from language models hold up across analysis choices and replication, which is the trustworthy-measures question.",
+        "rigor": "It replicates three separate published studies across a range of settings instead of one; scored from the abstract and first page, so how many configurations were run and how the changes were judged is unchecked.",
+        "novelty": "Sensitivity to model choice was already a known concern, so the idea is not new, but applying it systematically to hyperparameters across three replications is.",
+        "usefulness": "The code is linked, and the recommendation to report results across the configuration space can be applied to other studies."
+      },
+      "searches": [
+        "lesioned language models aphasia lesion-symptom mapping 2026 arXiv",
+        "entity state tracking language models situation model narrative comprehension interpretability 2026",
+        "pronoun resolution repeated-name penalty discourse referent tracking human comprehension 2026",
+        "surprisal reading times language model choice robustness multiverse analysis psycholinguistics 2026",
+        "replication LLMs as cognitive models reproducibility psycholinguistics preprint 2026",
+        "spatial location cues spoken discourse reference tracking auditory comprehension experiment 2026",
+        "large language models pronoun interpretation human comparison psycholinguistic experiment 2026 PsyArXiv OR arXiv"
+      ],
+      "also": [
+        {
+          "title": "Do Language Models Track Entities Across State Changes?",
+          "authors": "Zilu Tang and colleagues",
+          "venue": "ICML 2026 (Proceedings of Machine Learning Research, volume 306)",
+          "url": "https://proceedings.mlr.press/v306/tang26ah.html",
+          "question": "situation-models",
+          "note": "Looks inside models while they track objects that are put, removed and moved. The models do not update an entity's state step by step as the text unfolds; they gather the information in parallel at the last token. Removal is handled by a fragile suppression tag that predicts where the models fail, which the authors confirm in behavior.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because the tasks are constructed state-change operations, not discourse, and a point on usefulness because the main contribution is a mechanistic account that is harder to reuse than a replication procedure with code."
+        },
+        {
+          "title": "Language Statistics and False Belief Reasoning: Evidence from 41 Open-Weight LMs",
+          "authors": "Sean Trott and colleagues",
+          "venue": "arXiv preprint, February 2026",
+          "url": "https://arxiv.org/abs/2602.16085",
+          "question": "situation-models",
+          "note": "Replicates and extends a published false-belief study across 41 open-weight models. About 34% of the models were sensitive to what a character had been led to know, but none fully accounted for the human effect. Larger models were more sensitive.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on relevance because it tests one mentalizing task and not situation models more broadly, and a point on novelty because it extends an existing study to more models."
+        },
+        {
+          "title": "Entity tracking emerges in sub-billion parameter language models and exceeds human performance in naturalistic narratives",
+          "authors": "Karolina Drożdż and Micha Heilbron",
+          "venue": "arXiv preprint, August 2026",
+          "url": "https://arxiv.org/abs/2608.18083",
+          "question": "situation-models",
+          "note": "Compares entity tracking in language models and in 48 people on naturalistic narratives of varying complexity. Human tracking fell as narratives became more complex but not as they became longer. Models reached human-level tracking at 410 million parameters, and current models did better than the people.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses points on rigor because the human comparison rests on 48 participants and the abstract does not say how tracking was scored, and on usefulness because the abstract does not say whether the narratives are released."
+        },
+        {
+          "title": "N-gram-like Language Models Predict Naturalistic Reading Time Best",
+          "authors": "James A. Michaelov and Roger P. Levy",
+          "venue": "arXiv preprint, March 2026",
+          "url": "https://arxiv.org/abs/2603.09872",
+          "question": "measures",
+          "note": "Offers an explanation for why surprisal from very good language models fits reading times worse: reading time may reflect simple n-gram statistics. The models whose predictions correlated most with n-gram probability also correlated best with eye-tracking reading measures on naturalistic text.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because it explains one known pattern in surprisal and does not test robustness across analysis choices, and a point on rigor because the evidence described in the abstract is correlational."
+        },
+        {
+          "title": "Null pronoun interpretation probed via thematic role ambiguity: a case in Korean",
+          "authors": "Hyunah Ahn",
+          "venue": "Linguistics Vanguard, 2025",
+          "url": "https://doi.org/10.1515/lingvan-2025-0065",
+          "question": "reference",
+          "note": "A self-paced reading study in Korean that varied whether the topic shifted or continued and which thematic role a noun phrase took. The repeated-name penalty did not appear immediately; effects showed up only after the predicate.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It is a single experiment on one construction in one language, so it scores lower on rigor and novelty, and it offers little to reuse beyond the design."
+        }
+      ]
+    },
     {
       "date": "2026-12-16",
       "title": "Artificial Aphasias in Lesioned Language Models",
