@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,121 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-18",
+      "title": "Word predictability estimates from language models are not robust to tokenizer vocabulary",
+      "authors": "Kien Nguyen and Suhas Arehalli",
+      "venue": "CoNLL 2026 (Proceedings of the 30th Conference on Computational Natural Language Learning), July 2026",
+      "url": "https://aclanthology.org/2026.conll-main.3/",
+      "question": "measures",
+      "summary": "The authors change the vocabulary size of a byte-pair-encoding tokenizer and measure what that does to the subword units the tokenizer learns, to the surprisal estimates that come out of the model, and to how well those estimates predict reading times. They do this for 5-gram, LSTM and GPT-2 models.",
+      "why": [
+        "It isolates a setting that almost nobody reports. A surprisal value depends on how the model's tokenizer cuts words into pieces, and the size of the tokenizer's vocabulary is fixed long before a psycholinguist downloads the model. This paper varies that one setting and asks whether the numbers move, which is the trustworthy-measures question asked about a choice that is usually invisible.",
+        "The numbers do move, and the abstract says where. According to the abstract, vocabulary size changed both the surprisal estimates and the reading-time predictions for all three kinds of model, and the changes fell mainly on the words that the tokenizer splits into several pieces. It also reports that vocabulary size did not substantially change how often the tokenizer's splits were morphologically reasonable, so the instability is not simply a matter of better or worse word segmentation.",
+        "It ends in advice that can be applied to a stimulus list. The authors recommend that psycholinguists design stimuli with subword tokenization in mind. Because the effect is concentrated on split words, a practical first check for any study that uses surprisal is to see which critical words the model splits and whether the result depends on them."
+      ],
+      "check": "How large the changes in surprisal and in reading-time fit are compared with the effects a typical study reports, and whether the result would extend beyond byte-pair encoding and beyond GPT-2 to the larger models now in common use.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 3,
+        "novelty": 3,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It tests directly whether surprisal and the reading-time predictions built on it hold up when one modelling choice, the tokenizer's vocabulary size, is changed.",
+        "rigor": "It covers three model families (5-gram, LSTM and GPT-2), but only one kind of tokenizer and no model newer than GPT-2; scored from the abstract, so the number of vocabulary sizes and reading-time datasets is unchecked.",
+        "novelty": "That subword tokenization complicates word-level surprisal was already a known concern; varying vocabulary size systematically and locating the effect in split words is the new part.",
+        "usefulness": "The finding gives a concrete check for any surprisal study (look at which critical words are split), though the abstract does not say whether code or trained models are released."
+      },
+      "searches": [
+        "language model lesion aphasia simulation semantic phonological errors 2026 arXiv",
+        "situation model discourse comprehension large language models narrative coherence event representation 2026",
+        "pronoun resolution discourse referent tracking human comprehension eye-tracking experiment 2026 Journal of Memory and Language",
+        "surprisal reading times robustness model choice analysis choices psycholinguistics 2026 preprint",
+        "surprisal aphasia comprehension language model clinical population 2026",
+        "theory of mind mentalizing language models mechanistic interpretability belief tracking 2026 arXiv",
+        "repeated-name penalty OR pronoun interpretation large language models human comparison 2026",
+        "spatial indexing referents spoken discourse comprehension auditory location memory 2026"
+      ],
+      "also": [
+        {
+          "title": "Language Models Solve a Classic Theory-of-Mind Task Using Domain-General Mechanisms for Divergence Detection",
+          "authors": "Idil Karen Sahin, Taylor Webb and Steven M Frankland",
+          "venue": "NeurIPS 2026 (poster), December 2026",
+          "url": "https://neurips.cc/virtual/2026/poster/148276",
+          "question": "situation-models",
+          "note": "Uses causal mediation and representational similarity analyses to ask how a model solves false-belief tasks. Mid-layer attention heads track a divergence between a representation and the current state of the world, and later heads retrieve the answer. The same signature appears in tasks with no perspective-taking (true and false photographs) and in Python variable aliasing, so the authors conclude that domain-general computations contribute to false-belief performance.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because it studies one false-belief task and not discourse comprehension more broadly, and a point on usefulness because the analysis is carried out primarily on one model, with selected checks on a second, and is harder to reuse than a check on a stimulus list."
+        },
+        {
+          "title": "Bridging Brains and Models: MoE-Based Functional Lesions for Simulating and Rehabilitating Aphasia",
+          "authors": "Yifan Wang and colleagues",
+          "venue": "arXiv preprint (arXiv:2508.04749)",
+          "url": "https://arxiv.org/abs/2508.04749",
+          "question": "breakdown",
+          "note": "Disables selected experts in a modular mixture-of-experts language model. Lesioning syntax-specialized experts gives output the authors liken to Broca's aphasia, and lesioning semantics-specialized experts gives output they liken to Wernicke's aphasia. The output is compared with real patient speech, and retraining the intact experts restores some function.",
+          "scores": {
+            "relevance": 5,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses most on rigor: the work uses a single model, and the summary read does not show a control lesion or a test of whether the likeness to the two aphasia types goes beyond surface features of the output. It also loses on novelty, since lesioning a model to imitate aphasia types has been done with other architectures."
+        },
+        {
+          "title": "Belief-reality separation lives in routing over a shared value slot in language models",
+          "authors": "Oliver Steele, Jiangtao Wen and Yuxing Han",
+          "venue": "arXiv preprint, July 2026",
+          "url": "https://arxiv.org/abs/2607.11945",
+          "question": "situation-models",
+          "note": "Asks how a model keeps what a character believes apart from what is true. The authors report a shared slot that holds the value and a separate routing step at the question that selects the belief frame or the reality frame. The result holds across three architectures, and the behavior emerges between 3 billion and 7 billion parameters across five model families.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on usefulness because the account is stated in terms of internal subspaces that are hard to reuse without the same interpretability tools, and on novelty because it is presented as a depth study of one axis with a companion paper covering the rest."
+        },
+        {
+          "title": "STRUCTURALCOST: A controlled reading time dataset for modeling human sentence processing difficulty",
+          "authors": "Nina Nusbaumer and colleagues",
+          "venue": "Findings of EMNLP 2026, October 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1360.pdf",
+          "question": "measures",
+          "note": "A self-paced reading dataset with 475 participants and 40,800 observations, built to isolate the cost of resolving long-distance subject-verb dependencies. Reading times at the main verb rise with dependency length, and n-gram, state-space and transformer models underestimate that cost across architectures and sizes.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses two points on relevance because it shows what model-derived predictors fail to capture in one syntactic construction and does not test whether those predictors are stable across analysis choices. The dataset itself is the reusable part."
+        },
+        {
+          "title": "Can LLMs Detect Ambiguous Plural Reference? An Analysis of Split-Antecedent and Mereological Reference",
+          "authors": "Anh Dang, Rick Nouwen and Massimo Poesio",
+          "venue": "arXiv preprint (arXiv:2510.04581)",
+          "url": "https://arxiv.org/abs/2510.04581",
+          "question": "reference",
+          "note": "Compares language models with people on plural pronouns, using pronoun production, pronoun interpretation and ambiguity detection. The models are sometimes aware of the possible referents but do not always make the choices people make, especially when the referent is not mentioned explicitly, and they rarely flag ambiguity without being told to.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because its subject is model behavior on one kind of pronoun and not how human comprehenders track referents, and on rigor because the authors themselves report results that are inconsistent across the experiment types."
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "title": "On the Effect of Hyperparameters in Language Modeling for Computational Linguistics",
