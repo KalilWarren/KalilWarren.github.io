@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,92 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-19",
+      "title": "Using LMs to Model the Effects of Context and Coreference during Sentence Comprehension",
+      "authors": "Kohei Kajikawa, Lin Ai, Tatsuki Kuribayashi and Ethan Gotlieb Wilcox",
+      "venue": "EMNLP 2026 (Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing), October 2026",
+      "url": "https://aclanthology.org/2026.emnlp-main.871/",
+      "question": "reference",
+      "summary": "The authors change how much preceding text GPT-2 is allowed to see and measure how well its surprisal then predicts human reading times in four large naturalistic English datasets. They then replace repeated mentions of discourse entities with pronouns in the model's input, to test how much of the benefit of a long context comes from being able to follow who is being talked about.",
+      "why": [
+        "It turns reference tracking into something that can be measured in reading times. The question of how comprehenders keep track of who and what a discourse is about is usually studied with short constructed passages. Here the authors take naturalistic reading data and ask whether a model that can follow entities across a long stretch of text predicts readers better than one that cannot. According to the abstract, context windows of 500 to 1,000 tokens gave the best fit to the human data, which suggests that readers are using information from far back in the text.",
+        "The pronoun manipulation is a direct test and not only a correlation. The authors rewrote the model's input so that repeated discourse entities became pronouns, and the abstract reports that this reduced the predictive power of the larger context windows by 20% to 40%. That is evidence that part of what a long context buys is the ability to link a mention to an earlier one, and it is a result worth setting beside the human literature on when a repeated name helps or hurts a reader.",
+        "It also bears on whether surprisal can be trusted as a measure. The abstract describes a U-shaped relation between context size and fit: contexts shorter than 20 tokens do well, which the authors relate to local memory limits, and so do contexts of 500 to 1,000 tokens. The amount of context given to the model is an analysis choice that many surprisal studies do not report, and this paper shows that the choice changes the result."
+      ],
+      "check": "Whether replacing repeated names with pronouns changes anything besides coreference, since a pronoun is also shorter, more frequent and less informative than a name, and whether the pattern would hold for models newer than GPT-2.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 3,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It tests whether long-range coreference contributes to how well a model predicts human reading, which bears on the tracking-referents question and on the trustworthy-measures question, but the evidence about human readers is indirect because the manipulation is applied to the model's input and not to what people read.",
+        "rigor": "It uses four large reading-time datasets, but the abstract names only one model, GPT-2, and does not say how the pronoun replacement was controlled; scored from the abstract, so the statistical details are unchecked.",
+        "novelty": "Varying context size for surprisal has been done before; editing the input at inference time to remove repeated mentions, as a way to isolate the contribution of coreference, is the new part.",
+        "usefulness": "Both manipulations (limiting the context window and pronominalizing repeated entities) can be applied to any text and any open model, though the abstract does not say whether code or materials are released."
+      },
+      "searches": [
+        "lesion language model aphasia lesion-symptom mapping comparison patients 2026",
+        "large language models situation model narrative comprehension event boundaries human comparison 2026 arXiv",
+        "repeated name penalty pronoun processing discourse reading experiment 2026",
+        "multiverse analysis surprisal language model psycholinguistics replication 2026",
+        "referent tracking spatial location spoken discourse comprehension sign language loci gesture 2026",
+        "language models fiction nested frames character state tracking interpretability 2026 arXiv",
+        "pronoun resolution discourse prominence eye-tracking visual world 2026 Cognition OR \"Journal of Memory and Language\"",
+        "language models discourse comprehension situation model inference human reading times coherence 2026 Cognitive Science Society proceedings",
+        "LLM cognitive model claims replication reproducibility robustness prompt model version 2026 PsyArXiv"
+      ],
+      "also": [
+        {
+          "title": "Dual Alignment Between Language Model Layers and Human Sentence Processing",
+          "authors": "Tatsuki Kuribayashi, Alex Warstadt, Yohei Oseki and Ethan Gotlieb Wilcox",
+          "venue": "ACL 2026 (Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics), July 2026",
+          "url": "https://aclanthology.org/2026.acl-long.2143.pdf",
+          "question": "measures",
+          "note": "Earlier work found that surprisal taken from the early layers of a language model fits naturalistic reading best. This paper asks whether that holds for syntactically difficult, temporarily ambiguous sentences, using 19 open models and self-paced reading data from over two thousand participants. Later layers estimate the processing cost of these sentences better than early layers, but every layer still underestimates the human slowdown.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on novelty because it extends the authors' own earlier layer-wise result to a new kind of sentence, and a point on usefulness because the layer-wise measures need access to a model's internal layers and the new measures it proposes account for slowdowns of under 10 ms."
+        },
+        {
+          "title": "Distinct Patterns of Syntactic Errors Doubly Dissociate in Chronic Poststroke Aphasia",
+          "authors": "Jeremy Yeaton and colleagues",
+          "venue": "Journal of Cognitive Neuroscience, 2026",
+          "url": "https://talkbank.org/aphasia/publications/2026/Yeaton26.pdf",
+          "question": "breakdown",
+          "note": "Codes the syntactic errors in story retellings by 79 people with chronic poststroke aphasia as hierarchical or linearization errors and maps each kind to lesion location. Hierarchical errors were associated with temporal and inferior parietal lesions and linearization errors with frontal lesions, which the authors take as support for a two-stage model of syntactic encoding.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses two points on relevance because it studies only people and only speech production, so it supplies the human side of the breakdown question without any comparison to a language model. The authors also report that raters agreed less on hierarchical errors than on linearization errors."
+        },
+        {
+          "title": "Coherence in the brain unfolds across separable temporal regimes",
+          "authors": "Davide Staub and colleagues",
+          "venue": "arXiv preprint, December 2025",
+          "url": "https://arxiv.org/abs/2512.20481",
+          "question": "situation-models",
+          "note": "Derives two signals from a large language model, one for the gradual build-up of context and one for event boundaries, and uses them to predict 7T fMRI activity while one adult listened to thirteen crime stories over more than seven hours. The build-up signal predicted activity mainly in default-mode network hubs, and the boundary signal predicted activity in auditory and language cortex.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses most on rigor because all of the data come from a single participant listening to one genre in one language. It loses on relevance because it uses a language model as a tool for studying coherence in the brain and does not test whether the model itself builds a situation model."
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "title": "Word predictability estimates from language models are not robust to tokenizer vocabulary",
