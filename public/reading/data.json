@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,108 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-20",
+      "title": "Lesioned Multimodal Language Models Reproduce Aphasic Picture-Naming Patterns",
+      "authors": "Yong Yang and colleagues",
+      "venue": "arXiv preprint (2607.11621), 2026",
+      "url": "https://arxiv.org/abs/2607.11621",
+      "question": "breakdown",
+      "summary": "The authors add noise to the units of a vision-and-language model, LLaVA 1.6, and have it name pictures, then sort its wrong answers into the same seven response categories used for 278 people with aphasia who took the Philadelphia Naming Test. They ask whether the damaged model's mix of error types can match the mix of each individual person.",
+      "why": [
+        "It compares a damaged model with individual patients, not with a textbook description of a syndrome. The breakdown question asks whether a damaged language model breaks the way a damaged brain does, and most work answers it by showing that some lesion produces output that looks roughly like a named aphasia type. Here the comparison is with the naming-error profiles of 278 people on one standard test, and the paper reports that some perturbation of the model reproduced a person's profile in at least six of the seven categories for 97.8% of them, and in all seven for 79.5%.",
+        "It reports where the resemblance fails, which is what the second half of the breakdown question asks about. Six of the seven response categories appeared in the damaged model at proportions comparable to the clinical data, but formal paraphasias, the errors that resemble the target word in sound, did not. The paper puts the model's peak at about 3.5% of responses, against about 38% for the people whose errors are mostly of that kind. A mismatch that is this specific is more informative about whether the resemblance is valid or only on the surface than an overall similarity score would be.",
+        "The design is laid out in enough detail to be judged and adapted. The perturbations cover 40 layers, 10 proportions of units and 10 noise levels, which gives 4,000 conditions, each run with 50 random seeds on 158 pictures that the intact model named correctly. Responses were sorted by a classifier trained on 3,160 expert-annotated responses, and the paper gives its agreement with speech-language pathologists (89.21% accuracy, Cohen's kappa 0.87), so a reader can see how much of the comparison rests on automatic scoring."
+      ],
+      "check": "With 4,000 perturbation conditions to choose from for each person, ask how often a match in six of seven categories would be found by chance or by a simpler baseline, because a search that flexible can fit many profiles without the model being damaged in a human-like way.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 3
+      },
+      "score_notes": {
+        "relevance": "It perturbs a language model and compares the resulting error types directly with those of people with aphasia on the same naming test, and it reports a category where the two diverge, which is the breakdown question almost as stated; the task is picture naming, so it concerns production and not comprehension.",
+        "rigor": "The comparison uses 278 people with aphasia and 200,000 model runs with a validated response classifier, but only one model was tested and each person is matched by searching a large grid of conditions; this is scored from the abstract and the opening method sections, so the statistics behind the matching were not checked.",
+        "novelty": "Lesioning a vision-and-language model and comparing it with aphasic naming has been tried before; matching the error profile of each individual in a cohort of this size, and showing that sound-based errors are the category that fails to appear, is the new part.",
+        "usefulness": "The perturbation grid and the seven-category scoring scheme can be reused with other open models, but the paper says the data are available from the corresponding author on request and the part read does not mention a code release."
+      },
+      "searches": [
+        "ablating language model components aphasia-like deficits comprehension comparison with patients 2026 arXiv",
+        "do language models build situation models discourse comprehension probing world state narrative 2026 arXiv",
+        "pronoun resolution discourse referent tracking spatial location auditory comprehension experiment 2026",
+        "surprisal reading times robustness across language models analysis choices replication 2026",
+        "language models event segmentation situation model updating human narrative comprehension mechanistic interpretability 2026",
+        "surprisal aphasia OR dementia clinical population language model predictor sentence comprehension 2026",
+        "repeated name penalty OR \"pronoun interpretation\" humans and large language models comparison 2026",
+        "LLM as cognitive model replication failure human behavior simulation robustness psycholinguistics 2026 PsyArXiv OR arXiv",
+        "sign language referential loci spatial indexing co-speech gesture referent tracking comprehension 2026",
+        "language models theory of mind belief tracking narrative representations interpretability humans 2026 arXiv entity state"
+      ],
+      "also": [
+        {
+          "title": "Language Models use Lookbacks to Track Beliefs",
+          "authors": "Nikhil Prakash and colleagues",
+          "venue": "arXiv preprint, May 2025 (version 3, February 2026)",
+          "url": "https://arxiv.org/abs/2505.14685",
+          "question": "situation-models",
+          "note": "Uses causal intervention methods to study how language models keep track of what each character in a short story believes, with a new dataset called CausalToM. The abstract describes a recurring \"lookback\" mechanism in which the model binds each character, object and state together and later retrieves the binding, with a further step when the text says whether one character can see the other.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on relevance because it studies belief tracking in short constructed stories with no comparison to human comprehenders, and it is scored cautiously on rigor because only the abstract was read and it does not say which models were tested or how many."
+        },
+        {
+          "title": "The Text Aphasia Battery (TAB): A Clinically-Grounded Benchmark for Aphasia-Like Deficits in Language Models",
+          "authors": "Nathan Roll and colleagues",
+          "venue": "arXiv preprint (2511.20507), 2025",
+          "url": "https://arxiv.org/abs/2511.20507",
+          "question": "breakdown",
+          "note": "Adapts a clinical bedside test, the Quick Aphasia Battery, into a text-only battery with four subtests (connected text, word comprehension, sentence comprehension and repetition) for scoring lesioned language models. An automated scorer was checked against five speech-language pathologists on 561 samples, 306 from people with aphasia and 255 from lesioned models.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses on rigor because each subtest has only five items and the prevalence-weighted agreement between the automated scorer and the experts was low (kappa 0.255, against 0.286 between the experts themselves), and on novelty and relevance because it offers a measuring tool and does not itself test whether lesioned models resemble patients."
+        },
+        {
+          "title": "The Inverse Scaling Effect of Pre-Trained Language Model Surprisal Is Not Due to Data Leakage",
+          "authors": "Byung-Doh Oh, Hongao Zhu and William Schuler",
+          "venue": "arXiv preprint (2506.01172), 2025",
+          "url": "https://arxiv.org/abs/2506.01172",
+          "question": "measures",
+          "note": "Larger language models give surprisal values that fit human reading times worse, and one suspected cause is that the reading-time texts were in the models' training data. The authors find little such overlap for five reading-time corpora, and models of three sizes that they trained on data free of the overlap show the same size effect.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 2,
+            "usefulness": 3
+          },
+          "lower": "It loses most on novelty because its contribution is to rule out one explanation of an effect that was already established, and a point on usefulness because what it releases is the list of overlapping text sequences and not a new method."
+        },
+        {
+          "title": "Algorithmic Primitives of Theory of Mind Benchmarks",
+          "authors": "Qiutong Tony Yi, Wang Bill Zhu, Robin Jia and Jesse Thomason",
+          "venue": "arXiv preprint (2604.17819), 2026",
+          "url": "https://arxiv.org/abs/2604.17819",
+          "question": "situation-models",
+          "note": "Argues that theory-of-mind benchmarks mostly test a small set of state-tracking procedures. The authors parse each story into a formal planning language and let a program track the state of the world, and with that step handed off GPT-4o comes close to the human scores reported in earlier papers on three benchmarks.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses two points on relevance because it shows what the benchmarks demand and how to pass them with an external state tracker, and does not test whether a model builds a situation model internally. On rigor, the human scores are taken from earlier papers and the error analysis covers 40 failures."
+        }
+      ]
+    },
     {
       "date": "2026-12-19",
       "title": "Using LMs to Model the Effects of Context and Coreference during Sentence Comprehension",
