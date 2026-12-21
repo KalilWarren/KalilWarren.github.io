@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,106 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-21",
+      "title": "Clozing the Gap: Exploring Why Language Model Surprisal Outperforms Cloze Surprisal",
+      "authors": "Sathvik Nair and Byung-Doh Oh",
+      "venue": "arXiv preprint (2601.09886), 2026",
+      "url": "https://arxiv.org/abs/2601.09886",
+      "question": "measures",
+      "summary": "Word predictability can be estimated by asking people to guess the next word (cloze) or by taking a probability from a language model, and the model's numbers usually predict reading times better. The authors test three explanations for that advantage on three reading datasets, using surprisal from GPT-2 small.",
+      "why": [
+        "It asks why a language model's number works, and not only whether it works. The trustworthy-measures question is about whether a number such as surprisal holds up, and a better fit to reading times does not by itself show that the model predicts words the way readers do. The paper names three possible sources of the advantage that have little to do with human-like prediction: cloze estimates are coarse because they come from a limited number of responses, language models separate words that are close in meaning, and language models give usable probabilities to rare words that few people produce in a cloze task.",
+        "Each explanation is tested by taking the supposed advantage away from the model. As far as the fetched text shows, the authors lower the resolution of the model's probabilities, merge semantically similar words by clustering, and apply frequency thresholds, and each change significantly reduces the fit to human reading times. This means that part of what makes model surprisal a good predictor is a property of how the estimate is made, which matters for anyone who treats the fit as evidence about the comprehender.",
+        "The comparison is laid out so that it can be rerun. It uses three existing datasets with both cloze norms and reading data (a self-paced reading set of 216 sentence triplets, the Provo eye-tracking corpus with 2,746 words, and the UCL corpus of 361 sentences), and the paper links its code. GPT-2 surprisal predicted reading times better than cloze surprisal on four of the six reading measures, and not the other way round, so the starting advantage is itself partial and worth looking at measure by measure."
+      ],
+      "check": "Only one small model, GPT-2 small, supplies the surprisal values, so ask whether the three explanations would look the same with larger models, whose surprisal is known to fit reading times differently.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It examines why language-model surprisal predicts human reading times better than human cloze norms, which bears directly on whether surprisal holds up as a measure; it does not vary the model or cover a clinical group, so it addresses one part of the question.",
+        "rigor": "Three datasets with six reading measures are used and each of the three hypotheses gets its own manipulation, but all surprisal values come from GPT-2 small; this is scored from the abstract and the part of the paper that could be fetched, so the statistics were not checked in full.",
+        "novelty": "That model surprisal beats cloze was already reported; splitting the advantage into resolution, semantic similarity and low-frequency words, and testing each by removing it, is the new part.",
+        "usefulness": "The code is linked from the paper and the datasets are existing public ones, and the conclusion that cloze studies need finer resolution is a concrete recommendation that can be acted on."
+      },
+      "searches": [
+        "lesioning large language models aphasia comparison 2026",
+        "language models situation model entity state tracking narrative comprehension interpretability 2026 arXiv",
+        "pronoun resolution referent tracking discourse comprehension repeated-name penalty 2026",
+        "surprisal reading times language model choice robustness multiverse analysis 2026",
+        "large language models human discourse coherence event structure representations compared with human readers 2026 preprint",
+        "surprisal sentence comprehension aphasia language model predictor 2026",
+        "pronoun interpretation humans versus large language models implicit causality psycholinguistic experiment 2026",
+        "replication LLM simulate human participants psycholinguistics fails robustness prompt model version 2026"
+      ],
+      "also": [
+        {
+          "title": "Leveraging Human Production-Interpretation Asymmetries to Test LLM Cognitive Plausibility",
+          "authors": "Suet-Ying Lam, Qingcheng Zeng, Jingyi Wu and Rob Voigt",
+          "venue": "arXiv preprint, March 2025 (version 2, June 2025)",
+          "url": "https://arxiv.org/abs/2503.17579",
+          "question": "reference",
+          "note": "People choose pronouns differently when producing a sentence than when interpreting one, and the paper uses that asymmetry, with implicit causality verbs, to test instruction-tuned language models. The abstract reports that some models show the human-like asymmetry, that larger models are more likely to, and that the result depends on the wording of the prompt.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on rigor because the abstract itself says the outcome depends on which prompts are used and gives no numbers or model list, and a point on novelty because pronoun biases with implicit causality verbs have been compared between people and models before."
+        },
+        {
+          "title": "Tracking priming-induced language recovery in aphasia with pre-trained language models",
+          "authors": "Yan Cong and Jiyeon Lee",
+          "venue": "Frontiers in Artificial Intelligence, 2025",
+          "url": "https://doi.org/10.3389/frai.2025.1668399",
+          "question": "measures",
+          "note": "Uses surprisal from pre-trained language models as a measure of how the sentences of people with aphasia change over a structural priming treatment. The abstract reports that surprisal fell after treatment, most in participants with more severe sentence production impairments, and that a prompting pipeline judged sentence correctness with an F1 of 0.967 and identified error categories with an accuracy of 0.846.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on rigor because the abstract does not say how surprisal was checked against established clinical scores or how many models were compared, and on novelty and usefulness because it applies surprisal to production in a treatment study and does not test how the measure behaves under different analysis choices."
+        },
+        {
+          "title": "Revisiting Real-Time Digging-In Effects: No Evidence from NP/Z Garden-Paths",
+          "authors": "Amani Maina-Kilaas and Roger Levy",
+          "venue": "arXiv preprint (2603.23624), 2026",
+          "url": "https://arxiv.org/abs/2603.23624",
+          "question": "measures",
+          "note": "Tests whether garden-path sentences get harder to recover from as the ambiguous region gets longer, using a Maze experiment and a self-paced reading experiment and comparing people with the predictions of an ensemble of 16 language models. The authors find no evidence for the effect in real time: the positive trends appear only at the ends of sentences, which they attribute to wrap-up, and mid-sentence items show the reverse trend that the models predict.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on relevance because its main question is about a human parsing effect and language models serve as the source of a prediction, and a point on novelty because it re-examines an effect reported earlier and does not introduce a new measure."
+        },
+        {
+          "title": "Humans vs Vision-Language Models: A Unified Measure of Narrative Coherence",
+          "authors": "Nikolai Ilinykh and colleagues",
+          "venue": "arXiv preprint (2603.25537), March 2026",
+          "url": "https://arxiv.org/abs/2603.25537",
+          "question": "situation-models",
+          "note": "Compares stories written by people with stories generated by vision-and-language models for the same picture sequences, using five measures of coherence that include coreference, discourse relations, topic continuity and how long characters persist. The abstract reports that the models have broadly similar coherence profiles to one another and differ systematically from people.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses on relevance because it scores the coherence of generated text and does not examine what a model represents while it processes a discourse, and on rigor because the comparison rests on 60 picture sequences and on automatic coherence measures."
+        }
+      ]
+    },
     {
       "date": "2026-12-20",
       "title": "Lesioned Multimodal Language Models Reproduce Aphasic Picture-Naming Patterns",
