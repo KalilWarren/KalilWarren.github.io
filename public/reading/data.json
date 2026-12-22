@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,110 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-22",
+      "title": "One mechanism for many mental spaces: a shared router over a value slot in language models",
+      "authors": "Oliver Steele, Jiangtao Wen and Yuxing Han",
+      "venue": "arXiv preprint (2607.10248), July 2026",
+      "url": "https://arxiv.org/abs/2607.10248",
+      "question": "situation-models",
+      "summary": "Language can describe the same entity as having different properties in different contexts, for example in a painting, in someone's belief, in a hypothetical or at an earlier time. The authors use causal interventions on three small open language models to ask how a model keeps these contexts apart, and they report that one shared mechanism does the work for all of them.",
+      "why": [
+        "It tests whether a model separates what is true in the story from what is true inside a frame within the story. The situation-models question asks whether a language model builds something like a reader's model of the described world, and a reader's model has to keep a character's belief, a fictional world and a counterfactual apart from the facts of the main narrative. The paper reports that the model stores the attributed content in a reusable slot and uses a separate signal, which the authors call a router, to select which context is being read out.",
+        "The main claim is that belief is not handled by its own machinery. According to the abstract, a direction in the model's activations that was trained to control one kind of context (counterfactual, belief, fictional or temporal) also controls the other kinds, well above a random baseline, in three model families. The text that could be fetched gives a transfer index between 0.71 and 0.89 across the families. If this holds, then results from false-belief tasks in language models may reflect a general ability to index contexts and not anything specific to reasoning about minds, which changes how those results should be read.",
+        "It ties an interpretability result to a theory of discourse that predates language models. The authors present their finding as a mechanistic version of Fauconnier's mental-space theory, which treats beliefs, fictions, hypotheticals and past states as one kind of operation, in contrast to formal accounts that give each its own logical type. That gives the result a prediction that can be compared with human comprehension data, which is what the situation-models question needs. The abstract also reports that the mechanism can change what the model infers without changing what it reports, a gap between internal state and output that is worth examining."
+      ],
+      "check": "The evidence comes from models of about three billion parameters and from controlled items in which an entity takes one of four colours, so ask whether the shared mechanism would still be found in naturalistic narratives and in larger models, and how much the result depends on the particular intervention method.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 3,
+        "novelty": 4,
+        "usefulness": 3
+      },
+      "score_notes": {
+        "relevance": "It examines how a model internally separates belief, fiction, counterfactual and temporal contexts from the actual state of affairs, which is a core part of what a situation model has to do; it uses short constructed items and not extended discourse, so it does not reach the top of the scale.",
+        "rigor": "The effect is replicated on three model families (Qwen2.5-3B, Pythia-2.8b and Falcon3-3B) with 240 items per condition and a random-subspace control, but all three models are small and the task has four colour values; only part of the paper text could be fetched, so the later analyses were not checked.",
+        "novelty": "Earlier interpretability work studied belief tracking by itself, and the new step here is showing that an intervention trained on one kind of non-actual context transfers to the others.",
+        "usefulness": "The transfer test across context types is a design that could be reused, and the claim that belief is not specially separated is an argument that work on false-belief tasks has to answer; the fetched text did not show whether the items and code are released."
+      },
+      "searches": [
+        "language models situation model discourse comprehension event representations interpretability 2026 arXiv",
+        "ablating language model units aphasia-like deficits comprehension lesion 2026",
+        "pronoun resolution discourse referent tracking psycholinguistics eye-tracking 2026 Journal of Memory and Language",
+        "LLM as cognitive model replication reproducibility psycholinguistics surprisal analysis choices 2026",
+        "large language models narrative comprehension world state tracking characters probing human comparison 2026",
+        "spatial location auditory discourse referents memory comprehension experiment 2026",
+        "do language models update situation model protagonist goals space time reading times event-indexing 2026",
+        "entity state tracking mechanism language models interpretability binding discourse 2026 arXiv",
+        "repeated name penalty pronoun comprehension experiment 2026 preprint PsyArXiv",
+        "language network lesion LLM comprehension dissociation formal functional competence ablation 2026",
+        "LLMs fictional worlds nested narrative frames belief tracking story within story 2026 arXiv",
+        "sign language referential loci spatial indexing pronoun comprehension 2026"
+      ],
+      "also": [
+        {
+          "title": "A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models",
+          "authors": "Soyoung Oh and Vera Demberg",
+          "venue": "EMNLP 2026 (Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing)",
+          "url": "https://aclanthology.org/2026.emnlp-main.1238/",
+          "question": "situation-models",
+          "note": "Asks how a language model keeps an entity linked to its attribute when the attribute changes during a text. Using causal interventions, the authors identify a small group of attention heads that carries the link forward and uses the updated link when the entity is asked about. The abstract reports that the circuit is found in both Gemma and Llama models, with the information stored differently in the two families.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on novelty because entity binding and state tracking in language models have been studied mechanistically before, and it stays at 3 on rigor because the abstract gives no numbers, model sizes or datasets from which to judge how much was tested."
+        },
+        {
+          "title": "Are Formal and Functional Linguistic Mechanisms Dissociated in Language Models?",
+          "authors": "Michael Hanna, Yonatan Belinkov and Sandro Pezzelle",
+          "venue": "arXiv preprint (2503.11302), version 4, August 2025",
+          "url": "https://arxiv.org/abs/2503.11302",
+          "question": "breakdown",
+          "note": "Asks whether language models separate the machinery for grammatical form from the machinery for reasoning and fact retrieval, as the human brain's language network is separated from other systems. Across 5 models and 10 tasks, the circuits for formal and functional tasks overlap little, but the circuits for formal tasks also overlap little with each other, so a single formal network is hard to find. A separation does appear when one task's circuit is used to perform another task: formal circuits do better on other formal tasks.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses on relevance because it locates mechanisms in intact models and does not damage a model and compare the result with a patient group, and on novelty because the formal and functional distinction it tests was already proposed and it is the oldest paper on this shortlist."
+        },
+        {
+          "title": "Stories in Space: In-Context Learning Trajectories in Conceptual Belief Space",
+          "authors": "Eric Bigelow and colleagues",
+          "venue": "arXiv preprint (2605.12412), May 2026",
+          "url": "https://arxiv.org/abs/2605.12412",
+          "question": "situation-models",
+          "note": "Proposes that a language model's beliefs about a story move along a low-dimensional path as the story unfolds. The abstract reports that this structure appears in both the model's behaviour and its internal representations, that simple linear probes can read it out and predict behaviour, and that intervening on the representations steers the model's beliefs in predictable ways.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because story understanding is the test setting for a claim about in-context learning in general and not about discourse comprehension, and it stays at 3 on rigor because the abstract names no models, datasets or numbers."
+        },
+        {
+          "title": "How LLMs Build Fictional Worlds: Setting and Narrative Space in AI-Generated Creative Storytelling",
+          "authors": "Katrin Rohrbacher and colleagues",
+          "venue": "EMNLP 2026 (Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing)",
+          "url": "https://aclanthology.org/2026.emnlp-main.1815/",
+          "question": "situation-models",
+          "note": "Compares 1,000 generated stories per model, in English and German, from four language models with human-written fiction from Project Gutenberg, coding how each passage presents the setting. Human texts mostly ground the setting in what characters do in it, while the models overproduce settings described through atmosphere and feeling, and the difference varies by model and language.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses most on relevance because it describes the text that models generate and does not test what a model represents while it processes a discourse, and its coding of setting depends on automatic classifiers whose accuracy the abstract does not report."
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "Clozing the Gap: Exploring Why Language Model Surprisal Outperforms Cloze Surprisal",
