@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,129 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-23",
+      "title": "Revisiting the Estimation of Unigram Surprisal in Computational Psycholinguistics",
+      "authors": "Zachary Hopton and colleagues",
+      "venue": "arXiv preprint (2610.18414)",
+      "url": "https://arxiv.org/abs/2610.18414",
+      "question": "measures",
+      "summary": "Studies that use language-model surprisal to predict reading times usually control for word frequency with a second number, unigram surprisal, that is taken from corpus counts and not from the language model. The authors argue that both numbers should come from the same model, propose two ways of estimating unigram surprisal from a neural language model, and report that the reading-time results change when this is done.",
+      "why": [
+        "It questions a control variable that almost every surprisal study uses without comment. The trustworthy-measures question asks whether a number taken from a language model holds up across analysis choices, and the choice examined here is one that is rarely reported as a choice at all: where the frequency baseline comes from. The paper's argument is that contextual surprisal from a neural model and unigram surprisal from corpus counts describe two different probability distributions, so a regression that includes both is comparing quantities that do not belong to the same model of the language.",
+        "The reported consequence is large enough to change conclusions. According to the abstract, when both predictors are estimated from the same language model, the predictors change in how much each contributes to explaining reading times, and frequency can turn out to be a stronger predictor than contextual surprisal. If that holds, then claims about how much predictability explains in reading, and comparisons between language models on that basis, depend partly on a decision about the frequency control that earlier work did not vary.",
+        "It gives a procedure and not only a criticism. The authors propose a Monte Carlo estimator of unigram surprisal from a language model and a second version that marginalizes to reduce the variance of the estimate. A method like this can be added as one more branch in a robustness or multiverse analysis of existing reading-time data, which is the kind of check the trustworthy-measures question calls for."
+      ],
+      "check": "Look at which language models and reading-time corpora the result was tested on, how noisy the sampled unigram estimates are for rare words, and whether frequency overtakes contextual surprisal in all of the tested settings or only in some of them.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 3,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It tests whether conclusions drawn from language-model surprisal survive a change in one analysis choice, the source of the frequency control, which is the trustworthy-measures question directly; it does not reach 5 because the abstract does not mention clinical groups or replication across laboratories.",
+        "rigor": "The abstract describes two estimators, one designed to have lower variance, and a comparison against the usual corpus-count practice, but the models, corpora and effect sizes were not visible in what was read, so the score stays at the middle of the scale.",
+        "novelty": "Earlier robustness work on surprisal varied the language model, its size or its tokenizer, whereas this paper varies how the frequency baseline is estimated and requires it to come from the same model, which is a different and less examined choice.",
+        "usefulness": "The Monte Carlo estimator and its marginalized variant are procedures that could be applied to other reading-time datasets, and the argument that the two predictors must share a model is one that future surprisal analyses will have to address; whether code is released was not visible."
+      },
+      "searches": [
+        "lesioning large language models aphasia comprehension deficits comparison with patients 2026 arXiv",
+        "lesion-symptom mapping aphasia sentence comprehension 2026 Brain and Language OR Cortex OR Neurobiology of Language",
+        "language models situation model narrative comprehension human reading times event boundaries 2026",
+        "pronoun resolution anaphora comprehension experiment referent tracking 2026 Cognition OR \"Journal of Memory and Language\" OR \"Open Mind\"",
+        "spatial indexing auditory referents discourse comprehension looking at nothing spoken language 2026",
+        "surprisal reading times multiverse analysis language model choice robustness psycholinguistics 2026",
+        "replication LLM cognitive model claims fail to replicate human-like psycholinguistics 2026 preprint",
+        "surprisal aphasia OR dementia clinical language model predictor comprehension 2026",
+        "repeated name penalty pronoun language models surprisal human reading 2026",
+        "sign language referential loci spatial memory referents comprehension experiment 2026",
+        "language models discourse entity tracking implicit state changes human comparison psycholinguistic 2026 arXiv",
+        "ablating language network units LLM selective deficits semantic versus syntactic comprehension neuropsychology 2026",
+        "large language models as models of human cognition measurement validity prompt sensitivity researcher degrees of freedom 2026",
+        "pronoun interpretation discourse comprehension self-paced reading OR eye-tracking referent accessibility 2026 Glossa Psycholinguistics",
+        "aphasia discourse comprehension lesion network semantic phonological dissociation 2026 study",
+        "language models coreference human pronoun interpretation biases implicit causality next-mention 2026 aclanthology"
+      ],
+      "also": [
+        {
+          "title": "Computational surprisal is not enough: Discourse prominence modulates human eye-movement patterns but not GPT expectations in Korean",
+          "authors": "Nayoung Kwon, Gyu-Ho Shin and Seongmin Mun",
+          "venue": "Findings of EMNLP 2026 (ACL Anthology 2026.findings-emnlp.1443)",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1443.pdf",
+          "question": "measures",
+          "note": "Tests whether surprisal from GPT models reflects an effect of discourse prominence on Korean honorific agreement that appears in human eye movements. Three Korean-capable models are sensitive to honorific mismatches but show no modulation by prominence, and the abstract reports that the models predict reading times only through overlap at the level of items.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on novelty because it adds one more construction to the known list of cases where surprisal misses a human effect, and a point on usefulness because it tests one agreement phenomenon in one language and offers no general procedure to reuse."
+        },
+        {
+          "title": "Who and when gets the race? Two processing routes for the advantages and penalties of pronominal ambiguity resolution",
+          "authors": "Ruoqing Yao and Matthew Wagers",
+          "venue": "Proceedings of the 47th Annual Conference of the Cognitive Science Society, 2025",
+          "url": "https://journalpub.escholarship.org/cognitivesciencesociety/article/49893/galley/37855/download",
+          "question": "reference",
+          "note": "Two self-paced reading experiments on pronouns that could refer to either of two characters when one of them is favoured. The first finds faster reading for ambiguous pronouns only when the favoured referent is not the one selected, as a race between interpretations predicts. The second, with speeded two-choice judgments, finds a delayed cost of ambiguity.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on novelty because the ambiguity advantage and the race account were already established and the paper refines when they apply, and on usefulness because it is a short proceedings paper whose two experiments point in different directions depending on the task; it is also the oldest paper on this shortlist."
+        },
+        {
+          "title": "Towards A Scanpath-Conditioned Surprisal Theory: Modeling Reader Information States",
+          "authors": "Michael Mooney and Edmond S. L. Ho",
+          "venue": "ACL 2026 (Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics, Volume 1: Long Papers)",
+          "url": "https://aclanthology.org/2026.acl-long.1919.pdf",
+          "question": "measures",
+          "note": "Proposes computing surprisal from the context a reader can still access, which is estimated from the words the reader actually fixated and from memory decay, and not from the full written text before the word. The proposal is evaluated on the OneStop and CELER eye-tracking corpora using held-out log-likelihood.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it introduces a new variant of surprisal and does not test whether existing surprisal results hold up across analysis choices, and it stays at 3 on rigor because the abstract gives no effect sizes or comparison results."
+        },
+        {
+          "title": "The lesion correlates of impaired content word fluency during spoken discourse in aphasia",
+          "authors": "Reem S. W. Alyahya, Junhua Ding, Erica L. Middleton and Daniel Mirman",
+          "venue": "Brain Communications, 2026",
+          "url": "https://doi.org/10.1093/braincomms/fcag071",
+          "question": "breakdown",
+          "note": "In 76 people with chronic aphasia after left-hemisphere stroke, a checklist of content words produced while describing the Cookie Theft picture correlated strongly (r = 0.85) with the standard count of correct information units, which needs a full transcript. Lesion mapping related both measures to left frontal and parietal regions and to dorsal white-matter tracts.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 2,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it maps lesions to spoken production in people and involves no language model, and on novelty because it validates a faster version of an existing discourse measure; on rigor, the voxel-wise lesion analysis gave no significant result and the disconnection result for the checklist was significant only before correction."
+        },
+        {
+          "title": "Taming the Centaur(s) with Lapiths: A Framework for a Theoretically Grounded Interpretation of AI Performances",
+          "authors": "Matteo Da Pelo and colleagues",
+          "venue": "arXiv preprint (2604.27927), accepted in Minds and Machines",
+          "url": "https://arxiv.org/abs/2604.27927",
+          "question": "measures",
+          "note": "Argues that several major claims made for Centaur, a language model proposed as a unified model of human cognition, are not justified. The authors apply a framework for judging cognitive plausibility and report that similar behavioural results can be reproduced by other systems that lack the structural constraints a cognitive model would need.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it concerns general claims about models of cognition and not language comprehension or surprisal, and on rigor because the argument is largely conceptual and the abstract gives no detail on how the behavioural comparison was run."
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "title": "One mechanism for many mental spaces: a shared router over a value slot in language models",
