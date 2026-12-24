@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,125 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-24",
+      "title": "Modular Cognitive Architecture Emerges in Large Language Models",
+      "authors": "Pengrui Han, Jacob Andreas, Evelina Fedorenko and Andrea Gregor de Varda",
+      "venue": "arXiv preprint (2608.13567)",
+      "url": "https://arxiv.org/abs/2608.13567",
+      "question": "breakdown",
+      "summary": "The authors ask whether large language models are organized into separate parts for language, formal reasoning, social reasoning and physical reasoning, as the human brain is. Using 46 tasks and six models, they locate the units that matter most for each task and then switch those units off, and they report that tasks from the same domain share units and that removing one domain's units mainly harms that domain.",
+      "why": [
+        "It tests selective breakdown directly, by damaging the model and measuring what is lost. The breakdown question asks whether a damaged language model breaks the way a damaged brain does, and the classic evidence from brain damage is the selective deficit: one ability is lost while others are spared. The paper reports that removing the units identified for a domain lowers accuracy on tasks from that domain by 25.9 percent, against 2.5 percent on tasks from other domains. For language the contrast is the sharpest of the four domains: a drop of 20.4 percent on language tasks and under 0.5 percent elsewhere.",
+        "The comparison with the brain is made at the level of whole abilities, which is a different test of resemblance from matching symptoms. Most work on damaged models asks whether the errors look like the errors of people with aphasia. This paper instead asks whether the model divides its work along the same lines as the brain's networks, so that language can fail while reasoning survives. If that division is real, it is a reason to expect damage to a model to be selective in the way damage to a brain is; if it is weaker than reported, surface resemblance in error patterns is harder to interpret. Either way it is evidence on whether the resemblance is valid or only on the surface.",
+        "The result has limits that are stated clearly enough to check. The four-way grouping was recovered by clustering the tasks without telling the method which domain each task belonged to, with an adjusted Rand index of 0.78, which is good but not perfect agreement. The effect is uneven across domains: the selective loss for social reasoning (7.9 percent against 2.0 percent) is much smaller than for language. The authors also report that GPT-2, which performs poorly on the reasoning tasks, does not show the pattern, so the claim applies to large models that can already do the tasks. Code and data are linked from the paper."
+      ],
+      "check": "Look at how the domain of each task was assigned, since the human brain networks were used to define the groups that the model is then said to mirror, and at whether removing a matched number of randomly chosen units was used as a baseline for every ablation result.",
+      "basis": "full text",
+      "scores": {
+        "relevance": 4,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It damages language models and measures which abilities are lost and which are spared, which is the breakdown question, but it compares the models with the brain's functional networks and not with the behaviour of people with aphasia, so it stops short of 5.",
+        "rigor": "The main text reports 46 tasks in four domains, six models of 24 to 123 billion parameters, a causal ablation test in addition to the overlap measure, and a comparison of within-domain against cross-domain effects; the supplementary material was not read, so the score is not higher.",
+        "novelty": "Earlier work identified language-selective units in models and tested one or two contrasts, whereas this paper tests four domains at once and recovers them by clustering, which is a broader claim than had been tested.",
+        "usefulness": "The task set, the locate-then-ablate procedure and the within-domain against cross-domain comparison can be reused on other models, and the paper links to code and data."
+      },
+      "searches": [
+        "lesioned language models aphasia comprehension deficits construct validity arXiv 2026",
+        "language models situation model discourse comprehension entity state tracking interpretability 2026 arXiv",
+        "pronoun resolution referent tracking discourse comprehension experiment 2026 \"Journal of Memory and Language\" OR Cognition OR \"Glossa Psycholinguistics\"",
+        "surprisal reading times language model choice robustness replication psycholinguistics December 2026 arXiv",
+        "spatial indexing referents spoken discourse auditory location memory pronoun comprehension 2026",
+        "large language models narrative comprehension mentalizing nested fiction frames human comparison 2026 preprint",
+        "language model surprisal aphasia sentence comprehension predictor clinical 2026",
+        "LLM ablation language-selective units dissociation language and reasoning neuropsychology 2026 arXiv",
+        "language models theory of mind belief tracking mechanistic interpretability narrative 2026 arXiv new",
+        "repeated name penalty pronoun reading time experiment 2026",
+        "multiverse analysis psycholinguistics language model predictors reading eye-tracking analytic flexibility 2026",
+        "lesion-symptom mapping aphasia auditory comprehension semantic phonological 2026 \"Neurobiology of Language\" OR Cortex OR Brain"
+      ],
+      "also": [
+        {
+          "title": "surprisal is Not a Theory",
+          "authors": "Andrés Buxó-Lugo and colleagues",
+          "venue": "arXiv preprint (2607.20208)",
+          "url": "https://arxiv.org/abs/2607.20208",
+          "question": "measures",
+          "note": "Argues that using surprisal from a language model to test Surprisal Theory still commits the researcher to that model's representations and algorithm. In three analyses the authors show that the choice of algorithm and architecture changes the probabilities obtained, and they advise against treating probabilities from different language models as interchangeable.",
+          "scores": {
+            "relevance": 5,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on rigor because the models in the analyses that were read are small ones (Pythia-160M, GPT-2 small and RoBERTa-base), and a point each on novelty and usefulness because sensitivity of surprisal to model choice has been shown before and the paper offers a caution more than a procedure to reuse."
+        },
+        {
+          "title": "Interpreting Narrative Mechanisms in Language Models",
+          "authors": "David Yiyang Liu, Aditya Joshi, Paul Dawson and Andrew Piper",
+          "venue": "arXiv preprint (2610.12989)",
+          "url": "https://arxiv.org/abs/2610.12989",
+          "question": "situation-models",
+          "note": "In GPT-2 Small, Gemma-2-2B and Llama-3.1-8B, the authors find attention heads, neurons and sparse-autoencoder features whose activity rises with how story-like a text is. Switching these off raises the models' loss mainly on story-like texts and makes generated text less story-like, but the effect on story-comprehension benchmarks is mixed.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on rigor because the benchmark results after ablation are mixed and the components were selected with a correlation threshold the authors themselves describe as possibly biased, and a point on usefulness because the measure is a rating of how story-like a text is and not a test of whether the model tracks the situation described."
+        },
+        {
+          "title": "Cognitive Processes of Probabilistic Prediction in Reading: Language Model Surprisal Across Model Sizes, Token Granularity, and Reading Paradigms",
+          "authors": "Shuting Liu and Yong Mei",
+          "venue": "Journal of Intelligence, 2026",
+          "url": "https://www.mdpi.com/2079-3200/14/8/171",
+          "question": "measures",
+          "note": "A reanalysis of the Natural Stories self-paced reading corpus and the Provo eye-tracking corpus with surprisal from GPT-2, Llama 2 and Llama 3 models, a 5-gram model and human cloze norms. GPT-2 Small improved the fit to reading times more than the larger models did, surprisal summed over whole words did better than surprisal over word pieces, and cloze norms explained variance that model surprisal did not.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 2,
+            "usefulness": 3
+          },
+          "lower": "It loses most on novelty, because the advantage of smaller models and the importance of word-level aggregation had both been reported before on the same corpora, and it stays at 3 on rigor because the analyses are exploratory reanalyses of two English datasets."
+        },
+        {
+          "title": "Are Linguistic and Arithmetic Circuits Dissociated in LLMs?",
+          "authors": "Riku Kisako, Tatsuki Kuribayashi and Ryohei Sasano",
+          "venue": "arXiv preprint (2610.27790)",
+          "url": "https://arxiv.org/abs/2610.27790",
+          "question": "breakdown",
+          "note": "Starting from the finding that language and arithmetic are separable in the human brain, the authors compare the circuits that five language models use for linguistic and arithmetic tasks. How similar two circuits are depends mostly on whether the tasks are linguistic or arithmetic, and not on shared vocabulary or on similar structure between sentences and arithmetic expressions.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it measures overlap between circuits in intact models more than what is lost after damage, and on rigor, novelty and usefulness because it covers two domains with one circuit-finding method on models of 8 billion parameters or fewer, and the authors note low accuracy on one arithmetic task."
+        },
+        {
+          "title": "Transformer language models reveal distinct patterns in aphasia subtypes and longitudinal change",
+          "authors": "S. Saeed Ahmadi, Julius Fridriksson and Dirk B. den Ouden",
+          "venue": "Scientific Reports, article in press (accepted October 2026)",
+          "url": "https://doi.org/10.1038/s41598-026-77518-1",
+          "question": "measures",
+          "note": "Story retellings from people with aphasia, recorded at six time points during an intervention study, were passed through GPT-2, and the average activation in each of its 12 layers was compared across aphasia subtypes and over time. Activation differed between subtypes at every layer, with Broca's aphasia standing apart from anomic and Wernicke's aphasia, and it changed over time most in the last three layers.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on rigor because severity was not included as a covariate, so subtype differences cannot be separated from severity, and some subtype groups are very small; it loses on relevance and usefulness because the measure is a single average of each layer's activations taken from one small model, and whether it holds up with other models was not tested."
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "title": "Revisiting the Estimation of Unigram Surprisal in Computational Psycholinguistics",
