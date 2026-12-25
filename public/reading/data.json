@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,114 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-25",
+      "title": "Component-Level Lesioning of Language Models Reveals Clinically Aligned Aphasia Phenotypes",
+      "authors": "Yifan Wang and colleagues",
+      "venue": "arXiv preprint, January 2026",
+      "url": "https://arxiv.org/abs/2601.19723",
+      "question": "breakdown",
+      "summary": "The authors try to produce Broca's-type and Wernicke's-type aphasia in a language model by finding the parts of the model most associated with each type and then disrupting them in increasing amounts. They score the damaged model on subtests of the Western Aphasia Battery, summarized as an Aphasia Quotient, and report that targeted damage produces more systematic, aphasia-like decline than random damage of the same size.",
+      "why": [
+        "It is one of the few papers that scores a damaged model with a clinical instrument. The breakdown question asks whether a damaged language model breaks the way a damaged brain does. Most work answers by comparing error types; this paper gives the model text versions of Western Aphasia Battery subtests and reports a single severity score, the Aphasia Quotient, which falls as more of the model is disrupted. That makes the claim easy to state and easy to test: if the battery means for a model what it means for a patient, the graded decline is real evidence of resemblance, and if it does not, the paper shows exactly where the comparison fails.",
+        "The way the damaged parts were chosen is described in enough detail to judge whether the resemblance is valid or only on the surface. The methods sections, which were read in addition to the abstract, say that the model was fine-tuned separately on the Broca and Wernicke subsets of AphasiaBank transcripts, and the units that changed most in each fine-tuning were then treated as the units linked to that aphasia type. A classifier trained on transcripts from people with aphasia was used to label the damaged model's output as Broca-like or Wernicke-like. Both steps start from what aphasic speech looks like, so a reader can ask how much of the match was built in by the procedure.",
+        "It compares two architectures, which bears on why a model would break selectively at all. The main model, OLMoE-1B-7B-0924-Instruct, routes each token through a few of 64 separate expert modules in each layer, and it is compared with a matched dense model that has no such modules. The abstract reports that the modular model gives more localized and interpretable links between components and aphasia types. This pairs well with yesterday's paper on modular organization in large models, because it suggests that how selective the breakdown looks may depend on the architecture that was damaged and not only on the language abilities involved."
+      ],
+      "check": "Look at who or what scored the battery responses, at whether the comprehension subtest and the production subtests decline differently, and at whether the damaged model's output is ever compared directly with data from people with aphasia or only with a classifier and with random damage.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 3,
+        "novelty": 3,
+        "usefulness": 3
+      },
+      "score_notes": {
+        "relevance": "It damages a language model in order to reproduce two named aphasia types and measures the result with an aphasia battery, which is the breakdown question asked directly.",
+        "rigor": "There is a random-damage baseline of matched size and a dense control model, but only one model pair is tested, and neither the abstract nor the methods sections that were read report a comparison with patients' own scores; the results section was not read, so the score is cautious.",
+        "novelty": "Lesioning language models to imitate aphasia has been done before; what is new here is damaging whole expert modules in a mixture-of-experts model and summarizing the outcome as an Aphasia Quotient.",
+        "usefulness": "The pipeline of locating units, damaging them in graded steps and scoring with battery subtests can be copied, but no link to code or to the text version of the battery was seen in the part of the paper that was read, which is why this is one point lower than when the paper was a runner-up on 16 December."
+      },
+      "searches": [
+        "lesioning large language models aphasia-like comprehension deficits comparison with people with aphasia 2026 arXiv",
+        "language models situation model discourse comprehension entity state tracking narrative interpretability December 2026 arXiv",
+        "pronoun resolution referent tracking discourse comprehension experiment 2026 Cognition OR \"Journal of Memory and Language\" OR \"Open Mind\"",
+        "surprisal reading times language model choice robustness multiverse analysis replication psycholinguistics 2026",
+        "spatial indexing referents spoken discourse auditory location pronoun comprehension sign language loci 2026",
+        "large language models pronoun interpretation human comparison implicit causality repeated name penalty 2026 arXiv OR PsyArXiv",
+        "LLMs as models of human cognition replication reproducibility prompt sensitivity model version psycholinguistics 2026 preprint",
+        "language models theory of mind belief tracking narrative mechanistic interpretability human comparison 2026 arXiv",
+        "anaphora pronoun comprehension eye-tracking OR self-paced reading discourse prominence 2026 \"Glossa Psycholinguistics\" OR PsyArXiv",
+        "lesion-symptom mapping aphasia auditory comprehension 2026 \"Brain and Language\" OR Cortex OR \"Neurobiology of Language\"",
+        "language models coreference human reading times pronoun referent accessibility discourse 2026 aclanthology OR arXiv",
+        "repeated name penalty pronoun reading experiment 2026",
+        "language model surprisal aphasia OR dementia sentence comprehension clinical predictor 2026",
+        "\"Why does recency guide pronoun comprehension? It's not just topicality, attention, or predictability\" Discourse Processes",
+        "Arnold \"Why does recency guide pronoun comprehension\" \"Discourse Processes\" 2025 tandfonline doi 10.1080/0163853X"
+      ],
+      "rank_note": "Four papers tied at 19 points: this one, The Depth of a Prediction, STRUCTURALCOST and Developmental Trajectories of Situation Modeling and Mentalizing. The tie was broken by relevance, where this paper scores 5 and the other three score 4; the three runners-up that share a relevance score are listed newest first.",
+      "also": [
+        {
+          "title": "The Depth of a Prediction: Where Language Models Resolve a Word Predicts Human Reading Time",
+          "authors": "Donato Riccio and Fabrizio Maturo",
+          "venue": "arXiv preprint (2611.25970)",
+          "url": "https://arxiv.org/abs/2611.25970",
+          "question": "measures",
+          "note": "Instead of taking surprisal only from a model's last layer, the authors record how a word's surprisal changes from layer to layer and summarize how deep in the model the prediction settles. Across eight English reading corpora and ten GPT-2, OPT and Pythia models, words whose prediction settles later are read more slowly than equally surprising words. The gain over last-layer surprisal and entropy is small (0.26 millinats per word pooled, about 2 percent of what surprisal itself adds) and varies a great deal from corpus to corpus.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It ties on total but loses the tie on relevance, because it proposes a new model-derived measure more than it tests whether an existing one holds up. It also stays at 3 on usefulness because the analysis code is promised only with the published version."
+        },
+        {
+          "title": "STRUCTURALCOST: A controlled reading time dataset for modeling human sentence processing difficulty",
+          "authors": "Nina Nusbaumer and colleagues",
+          "venue": "arXiv preprint (2610.08208)",
+          "url": "https://arxiv.org/abs/2610.08208",
+          "question": "measures",
+          "note": "A self-paced reading dataset from 475 participants, built to isolate the cost of connecting a verb to a distant subject. It replicates at larger scale the finding that reading slows at the main verb as the dependency gets longer. Surprisal from n-gram, GPT-2, Pythia and Mamba models partly follows the pattern but predicts effects far smaller than the 14 to 93 milliseconds observed, and larger models do no better.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It ties on total but loses the tie on relevance, because it shows a limit on what surprisal explains and does not test how stable the measure is across analysis choices. It loses a point on novelty because the underestimation of structural difficulty by surprisal had been reported before with other constructions."
+        },
+        {
+          "title": "Developmental Trajectories of Situation Modeling and Mentalizing in Transformer Language Models",
+          "authors": "Pamela D. Rivière, Cameron Jones and Sean Trott",
+          "venue": "arXiv preprint, June 2026",
+          "url": "https://arxiv.org/abs/2606.28524",
+          "question": "situation-models",
+          "note": "Follows false-belief performance and the ability to report basic facts about a scene across training stages in the Olmo2 and Pythia model families. Reporting scene facts generally comes earlier and is more accurate than false-belief answers, but it is partly incoherent: for example, answers about what one character knows are influenced by what another character knows.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It ties on total but loses the tie on relevance, because its main subject is the false-belief task and situation modeling is the secondary measure. Only the abstract was read, and it does not mention released materials, so usefulness stays at 3."
+        },
+        {
+          "title": "Expect the Unexpected? Testing the Surprisal of Salient Entities",
+          "authors": "Jessica Lin and Amir Zeldes",
+          "venue": "ACL 2026",
+          "url": "https://aclanthology.org/2026.acl-long.1413.pdf",
+          "question": "reference",
+          "note": "Using about 70,000 annotated mentions in 16 English genres, the authors find that mentions of the entities a document is mainly about have slightly higher surprisal than other mentions, and that naming such an entity beforehand lowers the surprisal of the text that follows. The effect is strongest in academic writing, fiction and biographies and is not significant in conversation.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses most on relevance, because it measures model surprisal over a corpus and has no data from human comprehenders. It loses on rigor because surprisal comes from DistilGPT-2 with GPT-2 small as the only check, and the main difference is about a tenth of a standard deviation."
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "title": "Modular Cognitive Architecture Emerges in Large Language Models",
