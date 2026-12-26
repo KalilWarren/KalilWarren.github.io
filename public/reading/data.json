@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,108 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-26",
+      "title": "Entity tracking emerges in sub-billion parameter language models and exceeds human performance in naturalistic narratives",
+      "authors": "Karolina Drożdż and Micha Heilbron",
+      "venue": "arXiv preprint (2608.18083)",
+      "url": "https://arxiv.org/abs/2608.18083",
+      "question": "situation-models",
+      "summary": "The authors give the same short narratives to language models and to 48 people and ask where a target object ends up after it has been moved around. People get worse as the narratives get more complex, while models reach the human level at about 410 million parameters and larger current models stay near ceiling.",
+      "why": [
+        "It puts people and models on the same entity-tracking task. The situation-models question asks whether a language model builds something like a situation model when it processes a discourse, and keeping an object's current location up to date as a story unfolds is one of the plainest tests of that. Most earlier work on entity tracking in models had no human baseline, so there was no way to say what level of accuracy counts as human-like. Here people scored 75.3 percent when they had to produce the answer and 79.3 percent in a forced choice, and their accuracy fell from 87.2 to 65.0 percent as complexity rose from the first to the fourth level, while narrative length did not matter.",
+        "It includes controls that speak to whether the models are tracking the story or leaning on what is likely. The narratives come in a standard version, a version with made-up words and a version with improbable objects. The made-up-word narratives were many orders of magnitude less probable under the models, yet accuracy stayed within 3 points of the standard version. That is a direct argument against the reading that models succeed only because familiar objects tend to be in familiar places, and it is the kind of argument anyone who doubts the situation-model claim has to answer.",
+        "It shows that the answer depends on how the model is asked, which matters for the trustworthy-measures question as well. The same models were tested by letting them generate an answer and by reading out which answer they found more probable. Instruction tuning raised generated-answer accuracy by up to 52.4 points in the OLMo 2 models but did not raise the probability-based score, and for the smallest OLMo 2 model that score went down from 88.5 to 78.0 percent. A claim that a model can or cannot track entities therefore depends on the measurement format, and the paper reports both."
+      ],
+      "check": "The narratives are generated from templates and the only probe is the final location of one object, so ask how far the result reaches beyond location tracking, and whether a model that beats people on accuracy also shows the human pattern of getting worse with complexity and not with length.",
+      "basis": "full text",
+      "scores": {
+        "relevance": 5,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It tests whether models keep track of an entity's changing state through a narrative and compares them with people on the same items, which is the situation-models question asked directly.",
+        "rigor": "It covers every Pythia size, four OLMo 2 sizes in base and instruct versions and two large reference models, uses two answer formats and two control versions of the stimuli, and has 41 and 43 participants after exclusions; it loses a point because the narratives are template-generated and people were tested on four of the five complexity levels. The main text was read but the appendix was not.",
+        "novelty": "Entity tracking in language models had been studied before, but mostly without a human baseline and with the conclusion that it needs very large or code-trained models; the human comparison and the finding at 410 million parameters are new.",
+        "usefulness": "The first page links to a code repository and the authors say they share the evaluation paradigm, so the narratives and both answer formats can be reused with other models or other participant groups."
+      },
+      "searches": [
+        "ablating language model components aphasia-like deficits compared with stroke patients lesion-symptom mapping 2026",
+        "language models situation model discourse comprehension entity state tracking human comparison arXiv December 2026",
+        "pronoun resolution referent tracking discourse comprehension experiment 2026 \"Journal of Memory and Language\" OR Cognition OR \"Open Mind\" OR PsyArXiv",
+        "surprisal reading times robustness across language models analysis choices multiverse replication psycholinguistics arXiv November OR December 2026",
+        "spatial location referents spoken discourse auditory spatial cues pronoun comprehension OR sign language referential loci 2026",
+        "large language models as models of human cognition replication failure prompt sensitivity psycholinguistic effects 2026 preprint",
+        "repeated name penalty OR pronoun interpretation language models human comparison discourse 2026 arXiv OR aclanthology",
+        "narrative comprehension language models event boundaries OR coherence OR mentalizing human behavioral data interpretability 2026 arXiv",
+        "language model surprisal clinical population aphasia OR dementia OR dyslexia reading predictor 2026",
+        "aphasia auditory comprehension lesion-symptom mapping 2026 \"Brain and Language\" OR Cortex OR \"Neurobiology of Language\" OR Brain"
+      ],
+      "also": [
+        {
+          "title": "When Context Misleads: Surprisal, Energy and Attention Entropy as Metrics of Coherence Illusions in LLMs",
+          "authors": "Ece Takmaz, Nitin Kumar, Li Kloostra and Jakub Dotlačil",
+          "venue": "arXiv preprint (2606.21203)",
+          "url": "https://arxiv.org/abs/2606.21203",
+          "question": "measures",
+          "note": "Six Dutch-only and four multilingual language models read short Dutch discourses in which a word such as \"again\" or \"too\" refers back to earlier context. Surprisal at the critical word follows human acceptability judgments and eye-tracking data, and a distractor that only seems to match the context lowers surprisal, as it misleads human readers. The paper also proposes an energy measure and uses attention entropy to find attention heads whose removal has effects that carry over between experiments.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on relevance because it tests one narrow kind of discourse link and not whether a measure holds up under different analysis choices. It loses on rigor and novelty because the stimulus sets are small (36 item sets per study) and the main surprisal result confirms a pattern already known from the human experiments."
+        },
+        {
+          "title": "Evaluating LLMs as Human Surrogates in Controlled Experiments",
+          "authors": "Adnan Hoq and Tim Weninger",
+          "venue": "arXiv preprint (2604.15329)",
+          "url": "https://arxiv.org/abs/2604.15329",
+          "question": "measures",
+          "note": "Three off-the-shelf models answer the same news-accuracy survey experiment as 522 human participants, and the answers are analysed in the same way. The models reproduce several effects in the right direction, but the size of the effects differs a great deal by model: the gap between politically aligned and unaligned items is 0.499 for people, 0.431 for GPT-5.2, 0.181 for Gemma 2 and about zero for Llama 3.2.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 2,
+            "usefulness": 2
+          },
+          "lower": "It loses most on relevance because the experiment is a survey about news judgments and not a language-comprehension measure. It loses on novelty and usefulness because model-to-model variation in simulated participants has been shown before, only three models are tested, and no released code or data was mentioned in the text that was read."
+        },
+        {
+          "title": "Copying Before Suppression: What Drives a Below-Chance Dip During Language Model Training?",
+          "authors": "Tejas Dahiya and Cole Blondin",
+          "venue": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.2052.pdf",
+          "question": "reference",
+          "note": "On sentences where a model must choose between a repeated name and a name mentioned once, Pythia models go through an early training phase in which they prefer the repeated name and score below chance. The authors trace this to attention heads that copy the repeated name before a later head learns to suppress it, and moving the mature suppressing head into the early model recovers 35 to 68 percent of the later improvement.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses heavily on relevance because it explains how a model learns one name-choice task and includes no data from human comprehenders. It loses on usefulness because the methods are specific to model internals and no code statement was found in the roughly one quarter of the paper that was read."
+        },
+        {
+          "title": "Do BERT Embeddings Encode Narrative Dimensions? A Token-Level Probing Analysis of Time, Space, Causality, and Character in Fiction",
+          "authors": "Beicheng Bei, Hannah Hyesun Chun, Chen Guo and Arwa Saghiri",
+          "venue": "Workshop on Computational Models of Narrative (CMN'26), June 2026",
+          "url": "https://arxiv.org/abs/2604.10786",
+          "question": "situation-models",
+          "note": "A linear probe on BERT embeddings labels tokens from the first five chapters of Pride and Prejudice as marking time, space, causality, character or none of these, the dimensions along which readers are thought to index a situation model. The probe reaches 94 percent accuracy against 47 percent for a control probe on random embeddings, but recall is 0.75 for causality and 0.66 for space, and unsupervised clustering does not recover the categories.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 2,
+            "usefulness": 2
+          },
+          "lower": "It loses on rigor because the data are 5,088 tokens from one novel, with only 25 causality tokens, and one model. It loses on relevance and novelty because a probe that finds word-level category information says little about whether a model keeps a running representation of a discourse, and no data or code release was mentioned."
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "title": "Component-Level Lesioning of Language Models Reveals Clinically Aligned Aphasia Phenotypes",
