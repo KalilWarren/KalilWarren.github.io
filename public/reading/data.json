@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,93 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-27",
+      "title": "Mary, the Cheeseburger-Eating Vegetarian: Do LLMs Recognize Incoherence in Narratives?",
+      "authors": "Karin de Langis and colleagues",
+      "venue": "EACL 2026 (Long Papers), March 2026",
+      "url": "https://arxiv.org/abs/2512.07777",
+      "question": "situation-models",
+      "summary": "The authors give language models 25 pairs of short stories in which one version contains a sentence that contradicts something set up earlier, such as a vegetarian who orders a cheeseburger. Probes on the models' internal states can tell the two versions apart at the contradicting sentence, but the models' own ratings of coherence barely separate them.",
+      "why": [
+        "It tests the situation-models question with the kind of materials used to test human readers. A reader who has built a situation model notices when a new sentence contradicts what the story has already established, and the 18 original story pairs here come from an earlier study by Rizzella and O'Brien (2024), with 7 more pairs written to match. Asking whether a model registers the same contradiction is therefore a direct way of asking whether it is keeping a running representation of the discourse, and not only predicting likely words.",
+        "It separates what a model represents from what a model says, and the two give different answers. The probing study finds that the internal states distinguish incoherent from coherent stories at the sentence where the contradiction appears, and the abstract says this separation fades by the end of the story. The explicit ratings tell a weaker story: on a 1 to 7 coherence scale the difference between coherent and incoherent versions was 0.00 for Llama 3.1 8B and 0.04 for Qwen 2.5 7B, and the largest difference, for Llama 3.1 70B, was 1.66. The two reasoning models tested did not close the gap. This matters for the trustworthy-measures question too, because a conclusion about whether a model tracks coherence would come out differently depending on which of the two measures was taken.",
+        "It reports a difference between kinds of contradiction that points to what the models are relying on. The models were more sensitive when the contradiction was between an event and its setting, such as a rainy day in a desert, than when it was between a character's stated trait and what the character does. The authors read this as a sign that the models lean on general world knowledge more than on the meaning built up within the story, which is the distinction the situation-models question turns on."
+      ],
+      "check": "There are only 25 story pairs, 10 with a setting conflict and 15 with a trait conflict, so look at whether the difference between the two conflict types and the fading of the probe result by the end of the story are tested in a way that so few items can support.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 5,
+        "rigor": 3,
+        "novelty": 4,
+        "usefulness": 3
+      },
+      "score_notes": {
+        "relevance": "It asks whether models register a contradiction between a new sentence and the earlier story, using story pairs taken from a study of human readers, which is the situation-models question asked directly.",
+        "rigor": "It tests six models from two families, uses 30 prompt variations per story and cross-validated probes, and compares internal and behavioural measures; it loses points because there are only 25 story pairs. The abstract and roughly the first part of the main text, up to the ratings table, were read, so the probing details were not checked.",
+        "novelty": "Earlier work mostly asked whether models can rate or judge coherence; showing that the internal states carry the distinction while the ratings do not, and that reasoning models do not fix this, is a new result.",
+        "usefulness": "The paired-story design and the comparison of probes with ratings can be reused with other models, but no link to released stimuli or code appeared in the part of the paper that was read, so this is scored cautiously."
+      },
+      "searches": [
+        "lesioning large language models aphasia symptoms comparison with people with aphasia validity 2026 arXiv",
+        "language models situation model narrative comprehension state tracking human readers 2026 arXiv OR PsyArXiv",
+        "pronoun resolution anaphora discourse comprehension referent tracking experiment 2026 \"Journal of Memory and Language\" OR Cognition OR \"Glossa Psycholinguistics\"",
+        "surprisal reading time language model choice researcher degrees of freedom multiverse analysis psycholinguistics 2026",
+        "spatial location referents spoken discourse listeners memory for who said what OR sign language referential loci comprehension 2026",
+        "repeated name penalty pronouns language models human reading times coreference 2026",
+        "large language models replicate psycholinguistic effects reproducibility across models prompts preregistered 2026 preprint",
+        "language network ablation language models dissociation syntax semantics deficits neuropsychology 2026 arXiv",
+        "\"Why does recency guide pronoun comprehension? It's not just topicality, attention, or predictability\" Discourse Processes",
+        "language model surprisal aphasia OR dementia OR dyslexia comprehension predictor clinical group 2026 preprint"
+      ],
+      "also": [
+        {
+          "title": "Language Statistics and False Belief Reasoning: Evidence from 41 Open-Weight LMs",
+          "authors": "Sean Trott and colleagues",
+          "venue": "arXiv preprint (2602.16085), February 2026",
+          "url": "https://arxiv.org/abs/2602.16085",
+          "question": "measures",
+          "note": "The authors repeat a published false-belief experiment on 41 open-weight language models, because earlier work had relied on a few closed models. Only 34 percent of the models were sensitive to what a character had been implied to know, and none matched the size of the human effect. Both people and models attributed false beliefs more often when the belief was signalled by a verb such as \"thinks\" than when it was signalled indirectly, and for that second effect the human result fell inside the range of the models.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because it tests one mentalizing task and not comprehension of a discourse more broadly, and a point on novelty because the main result repeats an earlier finding on more models. Only the abstract was read, and it mentions no released code or data, so usefulness is scored cautiously."
+        },
+        {
+          "title": "Human-Like Anaphor Resolution in Large Language Models",
+          "authors": "Keane Zhang, Varshini Chinta, Raj Sanjay Shah and Sashank Varma",
+          "venue": "Proceedings of the Annual Meeting of the Cognitive Science Society, 2026",
+          "url": "https://escholarship.org/uc/item/6jj2p8fs",
+          "question": "reference",
+          "note": "Five open-weight models read the texts from three classic human studies of anaphor resolution, and the authors look at surprisal on the anaphor and at answers to a comprehension question. The models showed the human effects of how prominent and how far back the antecedent is more reliably than the effects of how similar in meaning the antecedent or a distractor is to the anaphor. Code is linked from the paper.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses most on rigor: with 16 to 19 texts per experiment the authors report no statistical tests and compare only the direction of the averages with the published human effects, no human data were collected or reanalysed, and the comprehension answers were scored by another language model. It loses a point on relevance because it tests models and adds nothing new about human comprehenders."
+        },
+        {
+          "title": "Null pronoun interpretation probed via thematic role ambiguity: a case in Korean",
+          "authors": "Hyunah Ahn",
+          "venue": "Linguistics Vanguard, volume 11, 2025",
+          "url": "https://doi.org/10.1515/lingvan-2025-0065",
+          "question": "reference",
+          "note": "A self-paced reading experiment in Korean tests whether the repeated-name penalty explains how readers assign a role to an unexpressed argument in sentences with two nominative noun phrases. The immediate penalty that the account predicts did not appear, and effects showed up only after the predicate. Readers also preferred to read the unexpressed argument as the experiencer and revised that reading depending on context.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on relevance because it concerns one sentence type in one language and has no language-model or spatial component. It loses on usefulness because it is a single experiment and the abstract, which is all that was read, mentions no shared materials or data."
+        }
+      ]
+    },
     {
       "date": "2026-12-26",
       "title": "Entity tracking emerges in sub-billion parameter language models and exceeds human performance in naturalistic narratives",
