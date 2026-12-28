@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,93 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-28",
+      "title": "It matters how you combine your clauses: Effects of syntactic subordination, connectives, and typographic and prosodic boundaries on the prominence of referents",
+      "authors": "Timo Buchholz, Jet Hoek and Klaus von Heusinger",
+      "venue": "Dialogue & Discourse 17(1), 2026",
+      "url": "https://doi.org/10.5210/dad.2026.103",
+      "question": "reference",
+      "summary": "Four pronoun-resolution experiments in German test how the way a clause is attached to the one before it changes which earlier referent a later ambiguous pronoun is taken to pick out. Subordination, an explicit connective and the punctuation between clauses each shift the interpretation, and in the spoken version a strong prosodic boundary mattered only when the clause was subordinate.",
+      "why": [
+        "It gives a concrete account of what makes an earlier referent easier or harder to return to. The tracking-referents question asks how comprehenders keep hold of who a discourse is about, and this paper's answer is that it depends on how tightly the intervening clause is bound to the clause that introduced the referent. In the first experiment the same content was presented as a subordinate clause with \"weil\", as a coordinated clause with \"denn\", or as a separate sentence after a full stop, and the estimated share of interpretations that went to the first-mentioned referent was 0.636, 0.539 and 0.154 respectively. That is a large effect from a change that leaves the words nearly the same.",
+        "It carries the question from the page to the ear. Most work on pronoun interpretation uses written materials, where a comma or a full stop marks the boundary. Here the later experiments replace punctuation with recorded prosody, and the abstract reports that a high prosodic boundary made the intervening clause more integrated only when it was subordinate and not when it was coordinated. The authors say this calls for rethinking intonational boundaries as cues to integration. For anyone asking how listeners track referents when the input is only sound, this is direct evidence that the auditory signal is not simply a spoken copy of the punctuation.",
+        "The materials and data are available, so the result can be checked and reused. The paper links the item lists, the audio stimuli, and the data and R scripts for all four experiments on OSF. The 24 critical discourses each have two named referents of the same gender and an ambiguous pronoun in the continuation, which is a compact design that could be run again in another language or given to a language model to see whether it shows the same sensitivity to clause linkage."
+      ],
+      "check": "The prosody finding rests on an interaction in the last experiment, and between a quarter and a third of recruited participants were excluded before analysis in the first experiment (74 of 106 were analysed), so look at how wide the interval on that interaction is and whether the exclusion rules were fixed in advance.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 4,
+        "novelty": 3,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It is a human study of how an ambiguous pronoun is resolved to an earlier referent, with a spoken-language manipulation, which is the tracking-referents question; it loses a point because it has no spatial component.",
+        "rigor": "There are four experiments with the same 24 critical items plus fillers and catch trials, analysed with Bayesian mixed-effects models, and the prosody result is tested in its own experiment; it is not scored higher because only the abstract and the text up to the first experiment were read, so the later experiments were not checked.",
+        "novelty": "That subordinate clauses and sentence boundaries change referent accessibility was already known; what is new is testing subordination, connectives and boundaries together, and the finding that the prosodic boundary matters only for subordinate clauses.",
+        "usefulness": "Item lists, audio stimuli, data and R scripts for all experiments are linked on OSF, and the three-way comparison of \"weil\", \"denn\" and a full stop is a design that can be reused as it stands."
+      },
+      "searches": [
+        "ablating language model components aphasia-like deficits comparison with patient data lesion-symptom mapping 2026 arXiv",
+        "language models event representation discourse comprehension situation model probing characters goals mental states 2026 arXiv",
+        "pronoun interpretation referent tracking discourse comprehension eye-tracking OR self-paced reading 2026 \"Journal of Memory and Language\" OR \"Cognition\" OR \"Open Mind\"",
+        "surprisal reading times robustness across language models analysis choices multiverse replication psycholinguistics 2026 arXiv",
+        "spatial indexing referents spoken language comprehension auditory location OR sign language loci OR co-speech gesture 2026",
+        "LLMs as cognitive models replication failure prompt sensitivity human behavior psychology experiments 2026 PsyArXiv OR arXiv",
+        "repeated-name penalty OR overt pronoun penalty reading experiment language model surprisal coreference human comparison 2026",
+        "voice location talker spatial separation memory for discourse referents listeners experiment \"spatial\" pronoun OR reference comprehension 2026 preprint",
+        "language model surprisal aphasia sentence comprehension predictor people with aphasia 2026 \"Brain and Language\" OR \"Neurobiology of Language\" OR \"Cortex\"",
+        "theory of mind OR belief tracking language models narrative interpretability causal mediation fiction nested frames 2026 arXiv"
+      ],
+      "also": [
+        {
+          "title": "On Emergent Social World Models — Evidence for Functional Integration of Theory of Mind and Pragmatic Reasoning in Language Models",
+          "authors": "Polina Tsvilodub and colleagues",
+          "venue": "ACL 2026 (Long Papers), July 2026",
+          "url": "https://aclanthology.org/2026.acl-long.1735.pdf",
+          "question": "situation-models",
+          "note": "The authors ask whether language models use shared machinery for reasoning about mental states and for pragmatic inference. Across 48 open-weight models, accuracy on the two kinds of task was correlated (r = 0.68), and in 20 models, switching off the units picked out by a mental-state localizer lowered accuracy on both. The authors call the support suggestive and not conclusive, because some predictions held for only some of the localizers. Code is linked from the paper.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 4
+          },
+          "lower": "It loses two points on relevance because it concerns mentalizing and pragmatics tested on benchmark items, not the building of a representation over a discourse. Its rigor, novelty and usefulness scores match or exceed the pick's, though the localizer items were generated by a language model and were not validated with human participants."
+        },
+        {
+          "title": "Bridging Brains and Models: MoE-Based Functional Lesions for Simulating and Rehabilitating Aphasia",
+          "authors": "Yifan Wang and colleagues",
+          "venue": "arXiv preprint (2508.04749), August 2025",
+          "url": "https://arxiv.org/abs/2508.04749",
+          "question": "breakdown",
+          "note": "The authors damage selected experts in a mixture-of-experts language model to imitate two aphasia types, choosing the experts by how much each one hurts a semantic-similarity benchmark or a syntax benchmark. Damaging the top tenth of experts dropped the semantic score from 0.5689 to 0.1067 and syntactic accuracy from 75.37% to 57.38%. Retraining the undamaged experts on dialogue data recovered part of the loss.",
+          "scores": {
+            "relevance": 5,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses most on rigor: the paper reports no control lesion such as damaging randomly chosen experts, no statistical tests, and the comparison with patient speech is one example prompt shown side by side. It loses on usefulness because one model was tested and no code or data release is stated."
+        },
+        {
+          "title": "How LLMs Comprehend Temporal Meaning in Narratives: A Case Study in Cognitive Evaluation of LLMs",
+          "authors": "Karin de Langis and colleagues",
+          "venue": "arXiv preprint (2507.14307), July 2025",
+          "url": "https://arxiv.org/abs/2507.14307",
+          "question": "situation-models",
+          "note": "Seven language models read 16 short narratives in which an event is described as completed or as ongoing, and their answers are compared with published human data. The models matched people when the event was completed, but when it was ongoing they were far less accurate than people on true-or-false judgments (18% against 71% in one condition). The authors conclude that the models lean on what is typical for an event more than on the grammatical aspect of the sentence.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on rigor because there are only 16 narratives and, as the authors note, every measure is the model's own answer and not its internal state. It loses a point on usefulness because no release of the materials was found in the part of the paper that was read."
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "title": "Mary, the Cheeseburger-Eating Vegetarian: Do LLMs Recognize Incoherence in Narratives?",
