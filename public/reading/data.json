@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,108 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-29",
+      "title": "Do Language Models Track Entities Across State Changes?",
+      "authors": "Zilu Tang and colleagues",
+      "venue": "ICML 2026 (Proceedings of the 43rd International Conference on Machine Learning, PMLR 306); arXiv preprint, May 2026",
+      "url": "https://arxiv.org/abs/2605.30233",
+      "question": "situation-models",
+      "summary": "The authors look inside transformer language models while they read short scenarios in which objects are put into boxes, removed from them and moved between them, and ask how the model arrives at the final contents of a box. They report that the models do not keep a running record of the world as the text comes in; they gather the relevant information in parallel at the last token, once the question is asked, and they handle removal with a fragile marker that says an object has been taken away.",
+      "why": [
+        "It tests the central claim of the situation-models question directly, and the answer is mostly negative. A situation model, in the usual sense, is a representation that is updated as each sentence arrives, so that the current state of the described world is available at every point. The authors trained probes on the model's internal activations to read out the current contents of the boxes, and the probes for the overall state stayed below 0.3 accuracy against a chance level of about 0.12, while probes for the effect of a single nearby operation reached about 0.9 against a chance level of about 0.5. Their reading is that the model holds the pieces locally and assembles the state only when it is queried, which is a different thing from building and maintaining a model of the situation.",
+        "The mechanism they describe makes predictions about behaviour, and they check them. According to the paper, putting an object in a box reuses an entity-binding circuit that earlier work had already described, while removing an object works by attaching a suppression marker that is not tied firmly to one box. From this the authors predict three kinds of error: removing an object that is not there, two objects that share a label, and an object that is removed and later put back. They test each one on 300 sentences per scenario in a 13-billion and a 70-billion parameter model and find the predicted failures, then show that cancelling the marker repairs part of the damage. This is the step that is often missing from interpretability work on discourse, where a circuit is described but nothing new is predicted from it.",
+        "The task and the code are available for reuse. The scenarios come from the published box dataset of Kim and Schuster (2023), with seven boxes and one hundred possible objects, and the paper links a code repository. The same design could be given to human readers or rewritten as ordinary narrative, which would show whether the query-time assembly found here is a property of the box task or of how these models handle discourse in general."
+      ],
+      "check": "Most of the mechanism is worked out in one model (CodeLlama-13B) on a single templated task, and the repair worked far from every time (the reported intervention success rates run from 0.24 to 0.74 depending on the scenario and the model), so look at how much of the account is confirmed in the other two models and whether anything suggests it would hold for natural narrative.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It asks whether a language model keeps an updated record of entities and their states while it reads, which is the situation-models question; it loses a point because the text is a templated box task and not a narrative, and there is no comparison with human readers.",
+        "rigor": "Three kinds of evidence point the same way (probing, path patching of attention heads, and interventions that remove a direction from the activations), and the predicted failures are tested on 300 sentences per scenario in two models; it is not scored higher because the main circuit results come from one model, and only the abstract and the main text up to the discussion were read, not the limitations or the appendices.",
+        "novelty": "Earlier work had described the binding circuit for a single assignment; what is new here is following several operations in a row, the finding that the state is assembled at query time and not kept incrementally, and the account of removal as a suppression marker.",
+        "usefulness": "The code is linked, the dataset was already public, and the three predicted failure scenarios are a ready-made behavioural test that can be run on other models; it would score higher if the materials included narrative text or human data."
+      },
+      "searches": [
+        "lesioned language model aphasia error patterns semantic phonological paraphasia comparison patients 2026 arXiv",
+        "language models situation model discourse comprehension state tracking narrative interpretability 2026 arXiv",
+        "pronoun resolution anaphora discourse referent tracking human experiment 2026 \"Journal of Memory and Language\" OR \"Cognition\" OR \"Glossa Psycholinguistics\"",
+        "surprisal reading times language model choice sensitivity replication robustness psycholinguistics December 2026 arXiv",
+        "sign language referential loci OR co-speech gesture spatial indexing referent tracking comprehension experiment 2026",
+        "LLM as cognitive model reproducibility multiverse analysis human behavior prediction claims 2026 PsyArXiv OR arXiv",
+        "surprisal aphasia sentence comprehension language model predictor clinical population 2026",
+        "language model surprisal reading time effects vary across models multiverse analysis psycholinguistic effect robustness 2026",
+        "language models belief tracking entity state representations causal intervention story characters arXiv November OR December 2026",
+        "repeated-name penalty OR pronoun comprehension spoken discourse spatial location listeners referent memory experiment 2026 preprint PsyArXiv"
+      ],
+      "also": [
+        {
+          "title": "Probing for Reading Times",
+          "authors": "Eleftheria Tsipidi and colleagues",
+          "venue": "ACL 2026 (Long Papers), July 2026",
+          "url": "https://aclanthology.org/2026.acl-long.575.pdf",
+          "question": "measures",
+          "note": "The authors ask whether the internal representations of a language model predict human reading times better than single numbers such as surprisal, using two eye-tracking corpora that cover English, Greek, Hebrew, Russian and Turkish. Representations from early layers did better than surprisal for the early measures (first fixation and gaze duration), while surprisal remained the better predictor of total reading time. The best predictor differed by language and by measure. Code is linked from the paper.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses a point on novelty against the pick, because probing layer representations and comparing them with surprisal are both established methods and the contribution is putting them side by side across languages. The authors also note that the models tested stop at 1.3 billion parameters and that only eye-tracking data were used."
+        },
+        {
+          "title": "Surprisal Theory is Tautological (without Rational Grounding)",
+          "authors": "Ryan Cotterell",
+          "venue": "arXiv preprint (2607.21574), 2026",
+          "url": "https://arxiv.org/abs/2607.21574",
+          "question": "measures",
+          "note": "A theoretical paper arguing that the claim \"processing difficulty is a linear function of surprisal under some language model\" cannot be wrong as it stands, because for any measure of difficulty a language model can be constructed whose surprisal fits it. The author concludes that surprisal theory makes a testable prediction only if the language model is fixed in advance on grounds that do not come from the behavioural data.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 4,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because it concerns what surprisal theory claims and not whether surprisal estimates hold up across models and analysis choices. It loses on rigor and usefulness because the argument is a mathematical construction with no data, and the paper offers no materials to reuse beyond the argument itself."
+        },
+        {
+          "title": "Evaluating the utility of large language models for detecting and simulating language dysfunction",
+          "authors": "Yan Cong and colleagues",
+          "venue": "Frontiers in Artificial Intelligence, volume 9, 2026",
+          "url": "https://doi.org/10.3389/frai.2026.1857106",
+          "question": "breakdown",
+          "note": "Three studies ask whether a language model can produce text that looks like agrammatic aphasic speech and whether such synthetic text helps to train classifiers when patient data are scarce. About half of the human raters could not reliably tell the synthetic utterances from real ones, but agreement between raters was low, and a simple logistic regression was preferred over fine-tuned language models for detecting agrammatism. The authors describe the work as a proof of concept, and the code is on OSF.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 2,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because the model is prompted to imitate aphasic speech and is not damaged, so it says little about whether a model breaks the way a brain does. It loses on rigor because the human check had low agreement between raters and the authors themselves present the results as a proof of concept and not as validation."
+        },
+        {
+          "title": "What's the Point? Spatial Grammar & Index Resolution for Sign Language Recognition",
+          "authors": "Oline Ranum, Simon Hadfield and Richard Bowden",
+          "venue": "arXiv preprint (2606.08056), 2026",
+          "url": "https://arxiv.org/abs/2606.08056",
+          "question": "reference",
+          "note": "In sign languages a signer assigns discourse entities to locations in space and points back to them later. The authors show that an existing sign language recognition system recovers very few of these pointing signs (6.1% in their baseline), and they add two modules, one that detects pointing and one that links each point to an entity held in memory, which raises the share recovered to 71.2% without retraining the recognizer.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses most on relevance: it is an engineering paper about automatic recognition, and it does not test how human comprehenders use spatial locations to track referents. It loses on usefulness because the part of the paper that was read states no code or data release, and the entity labels used for training were generated by a language model."
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "title": "It matters how you combine your clauses: Effects of syntactic subordination, connectives, and typographic and prosodic boundaries on the prominence of referents",
