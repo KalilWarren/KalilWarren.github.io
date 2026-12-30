@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,111 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-30",
+      "title": "Language Models Solve a Classic Theory-of-Mind Task Using Domain-General Mechanisms for Divergence Detection",
+      "authors": "Idil Karen Sahin, Taylor W. Webb and Steven M. Frankland",
+      "venue": "arXiv preprint (2611.40194), 2026",
+      "url": "https://arxiv.org/abs/2611.40194",
+      "question": "situation-models",
+      "summary": "The authors ask how a language model gets a false-belief story right: with circuitry that is special to beliefs, with a memorized story template, or with a general way of keeping track of states. Using causal interventions on every attention head in two models, they report one group of mid-layer heads that detects when a representation (a belief, a photograph, or a variable in a piece of code) has come apart from the current state of the world, and a separate, later group that retrieves the answer.",
+      "why": [
+        "It addresses the mentalizing part of the situation-models question at the level of mechanism. A reader who follows a false-belief story has to hold two things at once: where the object really is, and where a character thinks it is. The paper locates that bookkeeping inside the model. In the main model (Qwen2.5-14B-Instruct), heads in layers 29 to 35 respond to a mismatch between a representation and the world, and heads in layers 36 to 46 fetch the answer, and the two groups behave largely independently: their effect patterns are only weakly correlated (r = 0.260), and adding the two patterns together predicts what happens when both things change at once (r = 0.980, and 0.986 in the replication model, Gemma-2-27B-it).",
+        "The main claim is that this machinery is not about minds in particular, and that bears on what a model's 'situation model' would actually consist of. The authors ran the same analysis on stories about beliefs, on stories about photographs that have gone out of date, and on Python code in which a variable is either a copy or an alias of another. The heads that detect divergence were similar across the three (the correlations they report are 0.902 between belief and code, 0.848 between photograph and code, and 0.757 between belief and photograph), and a steering direction taken from the photograph prompts moved the answers on the belief prompts about as much as a direction taken from the belief prompts themselves (a shift of 23.2 against 20.9 in the logit margin). If that holds, a model that passes a false-belief test is tracking 'this record no longer matches the world', which is closer to general state tracking than to a representation of another person's mind.",
+        "The materials are open and the design can be extended. The paper links a repository with the code and data for every figure and table. The prompts are matched pairs that differ in one respect only, which is the same logic as a minimal-pair experiment with human readers, so the conditions could be carried over to richer narratives or compared with human judgments, neither of which the paper does."
+      ],
+      "check": "The stories come from three regular templates and cover first-order false belief only, and the authors themselves say that a template strategy cannot be ruled out, so look at how far the evidence separates a general divergence detector from a mechanism that has simply learned the shape of these particular prompts.",
+      "basis": "abstract",
+      "scores": {
+        "relevance": 4,
+        "rigor": 4,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It asks what a language model represents when a character's belief and the state of the story world come apart, which is the mentalizing part of the situation-models question; it loses a point because the stories are short templates and there is no comparison with human readers.",
+        "rigor": "Every attention head was tested with matched prompt pairs across 48 conditions of roughly 129 to 198 pairs each, the main results were repeated in a second model, and the correlational findings were followed by steering interventions; it is not scored higher because only two instruction-tuned models and three story templates were used, and the main text was read here but the appendix was not.",
+        "novelty": "Earlier interpretability work described how models track beliefs within belief stories; what is new here is the evidence that the same heads handle outdated photographs and aliased variables in code, and the split between detecting a divergence and retrieving the answer.",
+        "usefulness": "The repository holds the code and data for every figure and table, and the matched belief, photograph and code prompts can be reused on other models; it would score higher if the materials included longer narratives, repeated or nested belief changes, or human data."
+      },
+      "searches": [
+        "ablating language model components aphasia-like deficits comparison with patients lesion-symptom mapping 2026 arXiv",
+        "large language models situation model narrative comprehension mentalizing nested fiction frames probing 2026 arXiv",
+        "pronoun resolution repeated-name penalty OR anaphora comprehension experiment 2026 \"Journal of Memory and Language\" OR \"Cognition\" OR PsyArXiv",
+        "surprisal reading times robustness across language models analysis choices multiverse replication 2026",
+        "auditory spatial location referent tracking spoken discourse comprehension listeners experiment 2026",
+        "LLM cognitive model claims replication reproducibility failure to replicate human-like behavior 2026 preprint",
+        "language model surprisal aphasia OR dementia speech clinical group predictor validity different models 2026",
+        "co-speech gesture OR sign language loci referent tracking comprehension experiment anaphora 2026 journal",
+        "language network lesion large language model selective deficits formal linguistic competence reasoning preserved perturbation arXiv November OR December 2026",
+        "theory of mind belief representation language models causal mechanism stories arXiv December 2026",
+        "pronoun interpretation discourse referent prominence comprehension eye-tracking OR self-paced reading 2026 \"Glossa Psycholinguistics\" OR \"Open Mind\" OR \"Cognitive Science\"",
+        "spatial indexing memory for spoken referents looking at nothing OR spatialized audio pronoun comprehension 2026 preprint"
+      ],
+      "rank_note": "This paper and \"N-gram-like Language Models Predict Naturalistic Reading Time Best\" tied on 20 points and received the same relevance score. The tie was broken by recency: going by the arXiv identifiers, this paper was posted in November 2026 and the other in March 2026.",
+      "also": [
+        {
+          "title": "N-gram-like Language Models Predict Naturalistic Reading Time Best",
+          "authors": "James A. Michaelov and Roger P. Levy",
+          "venue": "arXiv preprint (2603.09872), 2026",
+          "url": "https://arxiv.org/abs/2603.09872",
+          "question": "measures",
+          "note": "Larger language models are known to fit human reading times worse than smaller ones, and this paper offers an explanation: reading times in natural text follow simple word-sequence statistics, so the models whose predictions most resemble n-gram statistics fit best. Surprisal from bigrams and trigrams was the most consistent predictor across two eye-tracking corpora (Provo and GECO) and three families of models, and in the Pythia models the fit to reading time peaked at the point in training where the model's surprisal most resembled n-gram surprisal. All data, code and analysis scripts are on OSF.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 4,
+            "usefulness": 4
+          },
+          "lower": "It tied with the pick on every criterion and on the total, and it ranks second only because it is the older of the two papers. Its own limits are that the evidence is correlational across models, that one of the two corpora has 14 readers, and that the authors say the account applies mainly to first-pass reading time and leave open why n-gram-like models fit better."
+        },
+        {
+          "title": "Beyond Belief Nesting: Rethinking Higher-Order Theory of Mind in Large Language Models",
+          "authors": "Shanshan You and colleagues",
+          "venue": "arXiv preprint (2610.17777), October 2026",
+          "url": "https://arxiv.org/abs/2610.17777",
+          "question": "situation-models",
+          "note": "The authors argue that the depth of nesting in a question such as 'what does A think B thinks' does not show how much perspective-taking the question needs, and they build a benchmark, HopToM, in which every question is certified to need its full depth. Four current language models fell from 73.5% correct on first-order questions to 20.0% on fourth-order questions when prompted directly. A method that records each character's perspective once and then answers from those records improved fourth- and fifth-order accuracy by 22.0 and 38.5 points over strong prompting baselines.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on relevance because it measures accuracy on a benchmark and proposes a prompting method, and it says little about what the models represent while they read. It loses on usefulness because no code or data release was stated in the part of the paper that was read, and on rigor because the human comparison was described only as a pilot with 20 participants."
+        },
+        {
+          "title": "Language Model Goal Selection Differs from Humans' in a Self-Directed Learning Task",
+          "authors": "Gaia Molinaro, Dave August, Danielle Perszyk and Anne G. E. Collins",
+          "venue": "arXiv preprint (2603.03295), 2026",
+          "url": "https://arxiv.org/abs/2603.03295",
+          "question": "measures",
+          "note": "Five language models, including Centaur, a model fine-tuned to predict human choices, were given a text version of a task in which the learner chooses its own goals, and were compared with 175 human participants from earlier work. People explored and learned gradually, while most models either exploited a single solution or did poorly, and the models showed biases in which goals they picked. Step-by-step reasoning and persona prompts helped only a little. The analysis code is public and the data are available on request.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses most on relevance: it tests whether language models can stand in for people in a goal-setting task, which touches the reliability of model-as-human claims but has nothing to do with language comprehension or with measures such as surprisal. It also loses a point on rigor and usefulness because the human data were re-analysed from earlier work and are not openly posted."
+        },
+        {
+          "title": "Does an Agent Reason in Language? Lessons from Adult Lesions for Evaluation",
+          "authors": "Abhinav Madahar and Emanuele La Malfa",
+          "venue": "arXiv preprint (2612.11743), 2026",
+          "url": "https://arxiv.org/abs/2612.11743",
+          "question": "breakdown",
+          "note": "A short position paper with no new patient data and no model experiment. It uses published cases of adults with severe aphasia who kept arithmetic, causal reasoning and theory of mind to argue that people who evaluate AI agents should not assume that the language an agent produces is the medium in which it reasons.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 2,
+            "usefulness": 2
+          },
+          "lower": "It loses on rigor and usefulness because it reports no data and no experiment, and rests on a small number of published case studies. It loses on relevance and novelty because no model is damaged, the cases it cites are well known, and the authors state that the clinical evidence establishes no correspondence between brain lesions and the components of a language model."
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "title": "Do Language Models Track Entities Across State Changes?",
