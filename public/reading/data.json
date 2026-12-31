@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,93 @@
     ]
   },
   "picks": [
+    {
+      "date": "2026-12-31",
+      "title": "An Existence Proof for Neural Language Models That Can Explain Garden-Path Effects via Surprisal",
+      "authors": "Ryo Yoshida and colleagues",
+      "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (ACL), July 2026",
+      "url": "https://aclanthology.org/2026.acl-long.1694.pdf",
+      "question": "measures",
+      "summary": "Surprisal from language models is known to predict far too small a slowdown on garden-path sentences, and this is often taken as evidence against surprisal theory. The authors fine-tuned GPT-2 models on human self-paced reading times for garden-path sentences and show that the resulting models predict most of the human slowdown on held-out items, which they present as an existence proof that a language model can account for these effects through surprisal.",
+      "why": [
+        "It shows how much a surprisal estimate depends on which language model it is taken from. Before fine-tuning, GPT-2 small captured about 7%, 19% and 15% of the human slowdown at the disambiguating word for the three constructions tested (main verb versus reduced relative, NP versus S, and NP versus Z). After fine-tuning on reading times for all three constructions, the same architecture captured about 73%, 83% and 73% on items it had not seen. The theory linking surprisal to reading time did not change between those two sets of numbers; only the model supplying the probabilities did. That speaks directly to the question of whether a number taken from a language model holds up across models.",
+        "It raises the question of what evidence could count against surprisal theory at all, and the paper asks that question itself. If a model can be tuned until its surprisal fits a set of human data, then a poor fit from an off-the-shelf model says little about the theory, and a good fit from a tuned model says little in its favour. The authors include a test of where the flexibility ends: the same procedure applied to subject and object relative clauses worked much less well, with the best model capturing only 22% of the human effect and the fit to naturalistic reading corpora getting worse in most conditions.",
+        "The work is small enough to rerun and to extend. It uses three sizes of GPT-2, 500 fine-tuning steps, publicly available reading-time data (the Syntactic Ambiguity Processing benchmark, plus the Natural Stories, Brown and UCL corpora for the naturalistic check), and the code is linked from the paper. The fine-tuned models also transferred across constructions: a model tuned only on the main verb versus reduced relative items predicted a slowdown of 51.5 ms for NP versus S sentences, against 9.6 ms before tuning. The same procedure could be tried on other models, other constructions or other reader groups, none of which the paper covers."
+      ],
+      "check": "The models were trained on the human reading times they are then said to explain, using only 23 garden-path sentence pairs in a leave-one-out design, and fine-tuning made them worse as language models (perplexity on Natural Stories rose from 53.0 to 80.0 for GPT-2 small), so ask whether their output is still surprisal in the sense the theory intends or a reading-time predictor that has kept the name.",
+      "basis": "full text",
+      "scores": {
+        "relevance": 4,
+        "rigor": 3,
+        "novelty": 4,
+        "usefulness": 4
+      },
+      "score_notes": {
+        "relevance": "It tests whether the poor fit of language-model surprisal to garden-path reading times belongs to the theory or to the particular model used, which is the trustworthy-measures question; it loses a point because it covers one phenomenon in English and no clinical or individual-differences data.",
+        "rigor": "Evaluation was on held-out items, three model sizes were tested, effects on perplexity and on a grammaticality benchmark (BLiMP) were reported, and a relative-clause control was run; it is held to 3 because the training set is 23 sentence pairs from three constructions, only GPT-2 was used, and the appendices were not read here.",
+        "novelty": "Earlier work documented that surprisal underestimates garden-path effects and tried to explain why; fitting the language model itself to human reading times to show that the gap can be closed, and then asking what would falsify the theory, is a different move.",
+        "usefulness": "The code is public, the data sets are existing open benchmarks, and the argument has to be answered by anyone who treats a surprisal misfit as evidence about human processing; it would score higher with more constructions or a second language."
+      },
+      "searches": [
+        "lesioning large language model aphasia patients error patterns comparison arXiv December 2026",
+        "language models situation model discourse comprehension narrative event representations interpretability 2026 arXiv",
+        "pronoun resolution discourse comprehension referent tracking experiment 2026 \"Journal of Memory and Language\" OR \"Cognition\" OR \"Glossa Psycholinguistics\" OR PsyArXiv",
+        "surprisal reading times language model choice sensitivity analysis choices multiverse replication 2026",
+        "spatialized audio OR auditory spatial location spoken discourse referents memory comprehension listeners 2026 preprint",
+        "large language models as cognitive models replication reproducibility robustness prompt sensitivity psycholinguistics 2026 preprint",
+        "repeated-name penalty OR pronoun comprehension referent accessibility reading experiment 2026 arXiv OR PsyArXiv OR \"Cognitive Science\"",
+        "sign language referential loci OR co-speech gesture referent tracking comprehension 2026 study",
+        "pronoun OR anaphora OR coreference human comprehension experiment referent tracking aclanthology 2026 OR \"Proceedings of the Annual Meeting of the Cognitive Science Society\" 2026"
+      ],
+      "rank_note": "This paper and \"Why are language models less surprised than humans? Testing the Parse Multiplicity Mismatch Hypothesis\" tied on 19 points and received the same relevance score. The tie was broken by recency: this paper is dated July 2026 in the ACL proceedings and the other is an arXiv preprint dated May 2026.",
+      "also": [
+        {
+          "title": "Why are language models less surprised than humans? Testing the Parse Multiplicity Mismatch Hypothesis",
+          "authors": "William Timkey, Brian Dillon and Tal Linzen",
+          "venue": "arXiv preprint (2605.15440), May 2026",
+          "url": "https://arxiv.org/abs/2605.15440",
+          "question": "measures",
+          "note": "The authors test one explanation for why language models underpredict garden-path difficulty: that a model keeps more candidate parses in play than a human reader does. Using recurrent neural network grammars with a beam search whose width they varied from 1 to 1000 parses, across 20 trained models, they found that limiting the number of parses made the predicted garden-path effects larger, but still far smaller than the effects in human self-paced reading data from the Syntactic Ambiguity Processing benchmark. Wider beams also fitted reading times on filler sentences better, which goes against the hypothesis. Data and analysis code are on OSF.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It tied with the pick on the total and on relevance and ranks second only because it is the older paper. It scored one point higher on rigor, for 20 models and a full range of beam widths with upper and lower bounds, and one point lower on novelty, because its main result confirms a known shortfall of surprisal by ruling out one explanation; only the first half of the paper, up to the main results, was read here."
+        },
+        {
+          "title": "Attention Flows: Tracing LLM Conceptual Engagement via Story Summaries",
+          "authors": "Rebecca M. M. Hicke, Sil Hamilton, David Mimno and Ross Deans Kristensen-McLachlan",
+          "venue": "arXiv preprint (2604.06416), 2026",
+          "url": "https://arxiv.org/abs/2604.06416",
+          "question": "situation-models",
+          "note": "The authors use summaries of whole novels to ask whether language models integrate information across a long narrative. They aligned each sentence of the Wikipedia plot summaries of 150 public-domain novels to the chapters it draws on, generated summaries of the same novels with nine language models, and compared the two. Model summaries differed from human ones in style and in which parts of the story they covered, with the models giving more weight to the ends of the texts. The texts and summaries are released.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses on relevance because a summary shows what a model chose to report from a story and not what it represented while reading it, and the human comparison is Wikipedia plot summaries, which are written by editors after the fact. It loses on rigor because the sentence-to-chapter alignment that everything rests on was done by a language model whose agreement with the authors' own annotations was checked on four novels."
+        },
+        {
+          "title": "Contextual Language Representations Link Narrative Processing to Language and Literacy in Children",
+          "authors": "Dongyi He, Tian Jiang, Nizhuan Wang and Wai Ting Siok",
+          "venue": "arXiv preprint (2611.33871), 2026",
+          "url": "https://arxiv.org/abs/2611.33871",
+          "question": "measures",
+          "note": "An fMRI study of school-age children listening to a spoken Cantonese story of about four minutes. Contextual embeddings from one language model (Gemma 3 1B) predicted brain responses mainly in temporoparietal and default-network regions, with a mean correlation of 0.174 in the best-predicted voxels, and a joint model found negative coefficients for surprisal and positive coefficients for predictive entropy. Children with higher word-dictation and overall literacy scores showed lower regional encoding performance.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on relevance because it uses model embeddings and surprisal to describe children's brain responses and does not test whether those numbers hold up across models or analysis choices. It loses on rigor because the individual-differences analysis rests on 16 children, seven of them with a specific learning disorder, one four-minute story and one layer of one model, and on usefulness because no data or code release was stated in the part of the paper that was read."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "Language Models Solve a Classic Theory-of-Mind Task Using Domain-General Mechanisms for Divergence Detection",
