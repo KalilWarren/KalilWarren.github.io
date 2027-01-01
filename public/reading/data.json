@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,110 @@
     ]
   },
   "picks": [
+    {
+      "date": "2027-01-01",
+      "title": "The Text Aphasia Battery (TAB): A Clinically-Grounded Benchmark for Aphasia-Like Deficits in Language Models",
+      "authors": "Nathan Roll and colleagues",
+      "venue": "Proceedings of the 11th Workshop on Computational Linguistics and Clinical Psychology (CLPsych 2026), July 2026",
+      "url": "https://aclanthology.org/2026.clpsych-1.27/",
+      "question": "breakdown",
+      "summary": "The authors adapted a clinical aphasia test, the Quick Aphasia Battery, into a text-only battery that can be given to a language model, with four subtests: connected text, word comprehension, sentence comprehension and repetition. They also built an automated scorer for the connected-text subtest, using Gemini 2.5 Flash, and compared its ratings with those of speech-language pathologists on 561 samples from people with aphasia and from lesioned language models.",
+      "why": [
+        "It gives a damaged model and a person with aphasia the same kind of test. Most work on lesioned language models describes the damage with measures chosen for the model, which makes any comparison with patients loose. Here the items come from an established clinical battery, and the connected-text subtest is scored on 19 yes-or-no features taken from a clinical rating system for aphasic speech (APROCSA). That bears directly on the breakdown question, because a claim that a model breaks the way a brain does needs both to be described in the same terms.",
+        "It reports how much the scoring can be trusted, and the answer is sobering. Five speech-language pathologists rated the samples, and 82 samples were rated by two or three of them. On the paper's main measure, a prevalence-weighted Cohen's kappa, the automated scorer agreed with the human consensus at 0.255 and the human raters agreed with each other at 0.286. The authors present this as the scorer being about as reliable as an expert, which is fair, but both figures are low, so the error profile of a lesioned model is a measurement with a lot of noise in it. That is the trustworthy-measures question applied to error profiles instead of surprisal.",
+        "It is a tool that is ready to be used and criticised. The battery is short, with five items per subtest, it is released under the MIT licence, and the paper lists what it leaves out: it does not sort outputs into syndromes such as Broca's or Wernicke's aphasia, it drops everything that depends on sound, and it needs instruction-tuned models. The paper reports no battery scores for any model; it validates the scoring only. Later lesioning work has begun to report results on its features, so knowing what the battery does and does not measure helps in reading that work."
+      ],
+      "check": "Agreement between the expert raters was itself low (0.286 on the main measure, and 0.061 on the unweighted average across features), and 255 of the 561 validation samples came from lesioned models, so ask whether the 19 features, which were designed for human speech, pick out anything stable in model output or whether raters are mostly reacting to text that is simply degraded.",
+      "basis": "full text",
+      "scores": {
+        "relevance": 4,
+        "rigor": 2,
+        "novelty": 4,
+        "usefulness": 5
+      },
+      "score_notes": {
+        "relevance": "It supplies a clinically based way to describe the language of a damaged model in the terms used for people with aphasia, which the breakdown question needs; it loses a point because it validates the scoring only and does not itself test whether any model breaks the way patients do.",
+        "rigor": "Agreement was checked against five speech-language pathologists on 561 samples, but only 82 samples had more than one rater, agreement was low for humans and scorer alike (0.286 and 0.255), each subtest has five items, and one judge model with one prompt was used; the arXiv version of the paper was the one read in full.",
+        "novelty": "Earlier lesioning studies used their own outcome measures or human batteries that assume speech and a patient's communicative situation; a text-only adaptation of a clinical battery with a validated automatic scorer had not been offered before.",
+        "usefulness": "The battery, its items and the scoring protocol are released under the MIT licence and can be run on any instruction-tuned model, although the lesioned-model outputs and the expert annotations are available only on request."
+      },
+      "searches": [
+        "ablating OR lesioning language model aphasia-like deficits comparison with people with aphasia 2026 arXiv",
+        "language models situation model narrative comprehension character state tracking mechanistic interpretability arXiv December 2026",
+        "pronoun resolution referent tracking discourse comprehension eye-tracking OR self-paced reading experiment 2026 \"Journal of Memory and Language\" OR \"Glossa Psycholinguistics\" OR PsyArXiv",
+        "surprisal reading time language model robustness analysis choices multiverse replication psycholinguistics late 2026",
+        "surprisal aphasia OR clinical population language model predictability comprehension study 2026",
+        "spatial location of talkers spoken discourse referent memory listeners auditory spatial cues comprehension 2026 study",
+        "large language models as models of human cognition replication reproducibility psycholinguistic effects open-weight models 2026 preprint",
+        "Glossa Psycholinguistics 2026 pronoun OR anaphor OR coreference comprehension referent prominence experiment",
+        "language models discourse entities coreference representations probing human-like referent tracking 2026 arXiv cs.CL",
+        "dissociation of formal and functional linguistic competence language network ablation large language models 2026",
+        "\"Language Impairment as a Lens onto Large Language Models\" arXiv 2610.28992 authors",
+        "\"Text Aphasia Battery\" TAB clinically-grounded benchmark aphasia-like deficits language models Roll Kries arXiv 2511.20507"
+      ],
+      "also": [
+        {
+          "title": "Are Formal and Functional Linguistic Mechanisms Dissociated in Language Models?",
+          "authors": "Michael Hanna, Yonatan Belinkov and Sandro Pezzelle",
+          "venue": "Computational Linguistics 52(1), March 2026",
+          "url": "https://aclanthology.org/2026.cl-1.2/",
+          "question": "breakdown",
+          "note": "In the human brain, knowledge of linguistic form and the use of language for reasoning rely on separate networks. The authors looked for the same split in language models by finding the circuit each model uses for each task, across 5 models and 10 tasks. Circuits for formal and functional tasks overlapped little, but so did the circuits for different formal tasks, so no single formal network appeared; formal circuits did work better on other formal tasks than on functional ones, which the authors read as a shared set of formal mechanisms.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it compares intact circuits and does not damage a model or compare it with patients, and on usefulness because the page that was read links no code or data. Only the abstract was read, so rigor is scored cautiously."
+        },
+        {
+          "title": "Do Language Models Use Logophoric Cues? Evidence from Mandarin Chinese Long-Distance Reflexive",
+          "authors": "Yunfang Dong",
+          "venue": "Findings of the Association for Computational Linguistics: ACL 2026, July 2026",
+          "url": "https://aclanthology.org/2026.findings-acl.2135.pdf",
+          "question": "reference",
+          "note": "The Mandarin reflexive ziji can refer to a distant antecedent when discourse cues mark that referent as the one whose perspective is reported. Using 700 minimal pairs and surprisal from 12 open Llama and Qwen models, the author found above-chance sensitivity to all four cues tested, but it was much stronger for cues carried by a word (0.74 for predicate type and 0.61 for perspective marking, with chance at 0.5) than for cues carried by the discourse (0.51 for discourse relation and 0.53 for topicality). Code and data are public.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses on relevance because it tests models and collects no new data from human comprehenders, relying on findings from earlier experiments. It loses on rigor because the stimuli are template-based sentences drafted with a language model, and on usefulness because the materials cover a single reflexive in one language."
+        },
+        {
+          "title": "Resumptive pronouns form on-line dependencies with fillers in English: Evidence from the Maze task",
+          "authors": "Chung-hye Han and colleagues",
+          "venue": "Glossa Psycholinguistics 5(1), May 2026",
+          "url": "https://doi.org/10.5070/G6011.52828",
+          "question": "reference",
+          "note": "Two Maze experiments and one forced-choice experiment on English relative clauses that contain a resumptive pronoun. Readers slowed down at the pronoun when its gender did not match the head noun, and a mismatch with an intervening noun had no effect, which the authors take to show that the pronoun is linked to the head noun as soon as it is read. The link was formed more easily across syntactic islands than elsewhere. Code and data are on OSF.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses most on relevance: the pronoun here is tied to a noun inside the same sentence by the syntax of the relative clause, which is a narrower problem than keeping track of referents across a discourse. It also loses on usefulness because the test sentences are ungrammatical in English by design, which limits where the materials can be reused."
+        },
+        {
+          "title": "Testing Language Model Sensitivity to Object-Anaphoric Accessibility: Persian ye(k) and English indefinite this",
+          "authors": "Nikta Yekrang Safakar and Sebastian Padó",
+          "venue": "Proceedings of the 6th Workshop on Multilingual Representation Learning (MRL 2026), October 2026",
+          "url": "https://aclanthology.org/2026.mrl-1.14.pdf",
+          "question": "reference",
+          "note": "Some ways of introducing an object make it more likely to be mentioned again, such as the Persian marker ye(k) and the English indefinite this. With 48 minimal pairs in each language, three encoder models and seven decoder models, the authors found that models expect a later mention of the object more strongly after these markers. In Persian the effect was reliable at the noun phrase that picks the object up again and weaker and model-dependent over the whole continuation.",
+          "scores": {
+            "relevance": 2,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on relevance and rigor because there are no human judgments or reading times to compare the models with, the set is 48 items, and naturalness was checked by one linguist. It loses on usefulness because the stimuli and scripts were promised on publication and were not yet released in the paper that was read."
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "title": "An Existence Proof for Neural Language Models That Can Explain Garden-Path Effects via Surprisal",
