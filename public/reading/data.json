@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "umbrella": "How far can a large language model stand in for human cognition?",
   "questions": [
     {
@@ -57,6 +57,106 @@
     ]
   },
   "picks": [
+    {
+      "date": "2027-01-02",
+      "title": "Can Language Models Get “Aphasia” From Neuronal Ablation?",
+      "authors": "Pratik Worah and Randall Bateman",
+      "venue": "arXiv preprint, October 2026",
+      "url": "https://arxiv.org/abs/2610.28214",
+      "question": "breakdown",
+      "summary": "The authors switched off a growing share of the units in two LSTM language models and two Qwen transformer models, with a short round of further training afterwards as a stand-in for the brain's ability to compensate. They then compared how each kind of model declined, what kinds of wrong words it produced, and how its errors lined up with picture-naming errors from 278 people with aphasia after stroke.",
+      "why": [
+        "It shows that the way a model breaks depends on which part is damaged. In the transformers, removing units from the feed-forward (MLP) layers left performance largely intact and then brought a sudden collapse once about 30 to 40 percent of the units in each layer were gone, while removing attention heads gave a smoother decline; the LSTMs declined gradually from the start. At 20 percent damage the MLP-damaged models gave many more non-responses while still producing words from the right semantic category, which the authors compare with Wernicke-type aphasia, and the attention-damaged models drifted toward less specific words, which they compare with the semantic variant of primary progressive aphasia. That bears directly on the breakdown question, because it asks whether different sites of damage in a model give different profiles in the way different lesions do in people.",
+        "It puts its own resemblance claims to a test and reports when they do not hold. The difference in semantic errors between MLP damage and attention damage was 11.7 against 9.1 percent, which was not significant after correction (adjusted p = 0.12), and the paper calls it a trend. When the two kinds of damage were compared at the same level of remaining accuracy, the confidence intervals overlapped. That second check matters for the question of whether a resemblance is valid or only on the surface, because a difference between two lesions can simply reflect that one of them did more damage; the paper also notes that removing half of the MLP units takes out about twice as many weights as removing half of the attention heads.",
+        "The comparison with patients is the part to read most closely, and the numbers are all in one table. At 20 percent MLP damage the larger Qwen model was correct on 42.1 percent of items and gave no response on 18.1 percent, close to the patient figures of 47.3 and 21.9 percent. On the other error types it was far off: 11.7 percent semantic errors and 27.9 percent unrelated errors in the model, against 4.2 and 6.1 percent in the patients. The authors say the model was given sentences to complete while the patients named pictures, and that the patient group pools all severities and subtypes, so this is a rough side-by-side and not a fitted comparison."
+      ],
+      "check": "The syndrome labels rest on a 100-item sentence-completion test scored by part of speech and word-vector similarity, and the intact model itself made 22 percent unrelated errors on the naming comparison, so ask how much of each “aphasic” profile was already there before any damage; the paper also gives different intact accuracies for the two Qwen models in two of its tables.",
+      "basis": "full text",
+      "scores": {
+        "relevance": 5,
+        "rigor": 3,
+        "novelty": 3,
+        "usefulness": 2
+      },
+      "score_notes": {
+        "relevance": "It damages language models, describes the resulting errors in the terms used for aphasia, compares them with error rates from 278 patients, and checks whether differences between lesions survive matching for accuracy, which covers both halves of the breakdown question.",
+        "rigor": "Four models, two kinds of transformer damage, repeated trials, corrected permutation tests and a matched-accuracy control are in its favour; against it, the patient comparison sets sentence completion beside picture naming, the models are small (up to 1.8 billion parameters), and two tables disagree on intact accuracy. Most of the paper was read in full, and parts of the supplement only in summary.",
+        "novelty": "Lesioning language models and comparing them with aphasia has been done before; what is new here is the contrast between MLP and attention damage within one model, the comparison with LSTMs, and the retraining step that stands in for compensation.",
+        "usefulness": "The matched-accuracy control and the point about unequal numbers of removed weights are arguments other lesioning studies have to answer, but no code or data link appears in the paper, and the cloze test is described only in the supplement."
+      },
+      "searches": [
+        "lesioned language model aphasia comparison patients error patterns arXiv December 2026",
+        "language models situation model discourse comprehension event representation interpretability arXiv December 2026",
+        "repeated-name penalty OR pronoun interpretation discourse comprehension experiment 2026 \"Journal of Memory and Language\" OR Cognition OR PsyArXiv",
+        "surprisal reading times language model choice sensitivity multiverse analysis replication psycholinguistics 2026",
+        "spatial indexing referents spoken discourse listeners eye movements OR gesture OR sign language loci 2026 study",
+        "large language models as cognitive models replication failure human behavioral data psycholinguistics preprint late 2026",
+        "pronoun resolution referent tracking discourse human comprehenders eye-tracking OR visual world 2026 \"Discourse Processes\" OR \"Language, Cognition and Neuroscience\" OR \"Glossa Psycholinguistics\"",
+        "auditory spatial location talker memory for who said what spoken narrative comprehension spatial cues 2026"
+      ],
+      "also": [
+        {
+          "title": "On the Proper Treatment of Units in Surprisal Theory",
+          "authors": "Samuel Kiegeland, Vésteinn Snæbjarnarson, Tim Vieira and Ryan Cotterell",
+          "venue": "arXiv preprint (2604.28147)",
+          "url": "https://arxiv.org/abs/2604.28147",
+          "question": "measures",
+          "note": "Surprisal studies have to turn a model's tokens into the words or regions that readers were measured on, and the authors argue that this step mixes up two separate choices: what unit surprisal is computed over, and which regions are analysed. They give a framework for computing surprisal over any unit and test it with GPT-2 Small on the English MECO eye-tracking data (46 readers, 12 texts). Character-level surprisal did not improve the prediction of reading times, while token-level and word-level surprisal did, with words defined in context giving the largest gains.",
+          "scores": {
+            "relevance": 4,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 3
+          },
+          "lower": "It loses a point on relevance because it concerns one analysis choice in surprisal studies and not the comparison between models and people more broadly. It loses on rigor because the test uses one small model and one corpus and several of the significant gains have bootstrap intervals that include zero, and on usefulness because the in-context word method ran at about 12 symbols per second against about 200 for the simpler ones."
+        },
+        {
+          "title": "STRUCTURALCOST: A controlled reading time dataset for modeling human sentence processing difficulty",
+          "authors": "Nina Nusbaumer and colleagues",
+          "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026, October 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1360.pdf",
+          "question": "measures",
+          "note": "A self-paced reading dataset from 475 participants, built to isolate the cost of linking a main verb to a distant subject. Reading slowed at the verb when a phrase or relative clause came between the two, and surprisal from n-gram, GPT-2, Pythia and Mamba models predicted effects far smaller than those observed (for example about 2 milliseconds predicted by the n-gram model against 93 observed for object relative clauses). The dataset and the experiment and analysis code are public.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 4,
+            "novelty": 3,
+            "usefulness": 4
+          },
+          "lower": "It loses two points on relevance because it shows what surprisal misses in one construction and does not test whether the measure is stable across models or analysis choices. It loses on novelty because the underestimation of structural difficulty by surprisal had been reported before; it ties the paper above on total and is placed below it on relevance."
+        },
+        {
+          "title": "Interpreting Narrative Mechanisms in Language Models",
+          "authors": "David Yiyang Liu, Aditya Joshi, Paul Dawson and Andrew Piper",
+          "venue": "arXiv preprint (2610.12989)",
+          "url": "https://arxiv.org/abs/2610.12989",
+          "question": "situation-models",
+          "note": "In GPT-2 Small, Gemma-2-2B and Llama-3.1-8B the authors found attention heads, neurons and sparse-autoencoder features whose activity rises with how story-like a passage is, using 394 passages rated by people and 13,530 rated by a language model. Switching these components off hurt prediction more on story-like text than switching off the same number of random components, and made generated text less story-like. Effects on benchmarks were mixed: story-ending accuracy in English fell by 6 to 9 points more than under random removal, while a narrative reading-comprehension benchmark fell by 2 to 3.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 3,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on relevance because “narrativity” is a rating of how story-like a text is, which is not the same as showing that a model keeps track of a situation as it unfolds. It loses on usefulness because the code and component lists are promised for a later version, and on rigor because components were chosen by a correlation cut-off and the random comparison sets were matched only in size."
+        },
+        {
+          "title": "Trajectory Dynamics in Language Model Hidden States Predict Human Processing Costs Beyond Surprisal",
+          "authors": "Elan Barenholtz",
+          "venue": "arXiv preprint (2606.05346)",
+          "url": "https://arxiv.org/html/2606.05346",
+          "question": "measures",
+          "note": "The paper proposes a new predictor of reading time: fit a straight line through a model's hidden states for the preceding words and measure how far the next state falls from it. On the Natural Stories corpus this measure was almost uncorrelated with surprisal (r = .044) and predicted self-paced reading times in addition to it, and it also added to surprisal on 24 garden-path items. The author states that the effect is small in absolute terms.",
+          "scores": {
+            "relevance": 3,
+            "rigor": 2,
+            "novelty": 3,
+            "usefulness": 2
+          },
+          "lower": "It loses on rigor because the result depends on analysis choices the paper itself reports: with a window of five words instead of three the garden-path effect was not significant, it was only marginal in GPT-2 Medium, and the mixed models used random intercepts only. It loses on usefulness because no code is linked, and on relevance because it adds a measure and does not test how well existing ones hold up."
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": "The Text Aphasia Battery (TAB): A Clinically-Grounded Benchmark for Aphasia-Like Deficits in Language Models",
